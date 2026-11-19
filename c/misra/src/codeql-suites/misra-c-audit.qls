@@ -1,4 +1,4 @@
-- description: MISRA C 2023 (Audit)
+- description: MISRA C 2025 (Audit)
 - qlpack: codeql/misra-c-coding-standards
 - include:
     kind:
@@ -6,3 +6,6 @@
     - path-problem
     tags contain:
     - external/misra/audit
+- exclude:
+    tags contain:
+    - external/misra/legacy
