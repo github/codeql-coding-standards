@@ -48,7 +48,7 @@ c,MISRA-C-2012,Corrigendum2,RULE-21-19,Yes,Clarification,Yes,Import
 c,MISRA-C-2012,Corrigendum2,RULE-21-20,Yes,Refine,Yes,Easy
 c,MISRA-C-2012,Corrigendum2,RULE-22-9,Yes,Clarification,Yes,Import
 c,MISRA-C-2025,Edition2025,DIR-1-2,Yes,Renumber,Yes,Easy
-c,MISRA-C-2025,Edition2025,DIR-4-6,Yes,Refine,No,Medium
+c,MISRA-C-2025,Edition2025,DIR-4-6,Yes,Refine,Yes,Medium
 c,MISRA-C-2025,Edition2025,DIR-4-10,Yes,Expand,No,Medium
 c,MISRA-C-2025,Edition2025,RULE-1-2,Yes,Renumber,Yes,Easy
 c,MISRA-C-2025,Edition2025,RULE-5-10,Yes,Renumber,Yes,Easy
