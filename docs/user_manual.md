@@ -35,6 +35,7 @@
 | 0.26.0  | 2025-02-12 | Luke Cartey     | Describe support for new deviation code identifier formats                                                              |
 | 0.27.0  | 2025-05-15 | Luke Cartey     | Documented completed support for MISRA C 2023.                                                                          |
 | 0.28.0  | 2026-04-30 | Mike Fairhurst  | Documented completed support for MISRA C++ 2023.                                                                        |
+| 0.29.0  | 2026-12-01 | Mauro Baluda    | Add Agentic Autofix with the `coding-standards-autofix` agent skill as a compatible use case.                           |
 
 ## Release information
 
@@ -646,6 +647,7 @@ The only use cases that will be certified under ISO 26262 are those listed above
 
 - Creating databases and running the CodeQL Coding Standards queries with the [CodeQL Action](https://github.com/github/codeql-action) (for GitHub Actions CI/CD system).
 - Uploading the SARIF results files for a CodeQL Coding Standards analysis to the GitHub [Code Scanning](https://docs.github.com/en/code-security/code-scanning/automatically-scanning-your-code-for-vulnerabilities-and-errors/about-code-scanning) feature.
+- Remediating alerts with [Agentic Autofix in Code Scanning](https://docs.github.com/en/code-security/concepts/code-scanning/copilot-autofix-for-code-scanning) and the `coding-standards-autofix` agent skill, as described in [Agentic Autofix for CodeQL Coding Standards](agentic_autofix.md).
 
 ### Hazard and risk analysis
 
