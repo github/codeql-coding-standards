@@ -13,10 +13,10 @@
 
 import cpp
 import codingstandards.c.misra
-import codingstandards.c.misra.SinglePointOfExit
+import SinglePointOfExit
 
 from Function function, string message, ReturnStmt statement
 where
-  not isExcluded(function, Statements5Package::singlePointOfExitQuery()) and
+  not isExcluded(function, Statements7Package::singlePointOfExitQuery()) and
   problems(function, message, statement)
 select function, message, statement, "return statement"

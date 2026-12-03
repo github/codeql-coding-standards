@@ -1,0 +1,12 @@
+- description: MISRA C 2025 (Default)
+- qlpack: codeql/misra-c-coding-standards
+- include:
+    kind:
+    - problem
+    - path-problem
+- exclude:
+    tags contain:
+    - external/misra/audit
+    - external/misra/strict
+    - external/misra/default-disabled
+    - external/misra/legacy

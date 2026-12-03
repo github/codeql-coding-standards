@@ -1,30 +1,4 @@
 {
-  "MISRA-C-2025": {
-    "DIR-1-2": {
-      "properties": {
-        "obligation": "advisory"
-      },
-      "queries": [
-        {
-          "description": "Language extensions are not portable to other compilers and their use should be minimized.",
-          "kind": "problem",
-          "name": "Language extensions should be minimized",
-          "precision": "high",
-          "severity": "recommendation",
-          "short_name": "LanguageExtensionsShouldBeMinimized",
-          "tags": [
-            "maintainability",
-            "readability",
-            "external/misra/c/2025"
-          ],
-          "implementation_scope": {
-            "description": "This implementation reuses the compiler-extension detector for MISRA C:2012 Rule 1.2. It reports detected extensions for review but does not assess their justification or provide comprehensive compiler-extension coverage."
-          }
-        }
-      ],
-      "title": "Language extensions should be minimized"
-    }
-  },
   "MISRA-C-2012": {
     "RULE-1-2": {
       "properties": {
@@ -38,6 +12,7 @@
           "precision": "high",
           "severity": "error",
           "short_name": "LanguageExtensionsShouldNotBeUsed",
+          "shared_implementation_short_name": "LanguageExtensions",
           "tags": [
             "maintainability",
             "readability",

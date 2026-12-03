@@ -1,4 +1,4 @@
-- description: MISRA C 2025 (Required)
+- description: MISRA C 2023 (Required)
 - qlpack: codeql/misra-c-coding-standards
 - include:
     kind:
@@ -8,7 +8,6 @@
     - external/misra/obligation/required
 - exclude:
     tags contain:
+    - external/misra/c/2025
     - external/misra/audit
-    - external/misra/strict
     - external/misra/default-disabled
-    - external/misra/legacy

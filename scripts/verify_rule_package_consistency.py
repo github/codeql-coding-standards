@@ -40,6 +40,7 @@ language_name = sys.argv[1]
 failed = False
 
 package_rules_from_csv = defaultdict(set)
+misra_c_2025_rule_ids = set()
 count = 0
 try:
     rules_file = open(rules_file_path, "r")
@@ -76,6 +77,8 @@ else:
                     failed = True
                 else:
                     package_rules_from_csv[package].add(rule_id)
+                    if language_name == "c" and standard == "MISRA-C-2025":
+                        misra_c_2025_rule_ids.add(rule_id)
                     count += 1
 
 print(f"Found {count} implementable rules, verifying.")
@@ -110,9 +113,19 @@ for rule_package_file_name in os.listdir(rule_packages_file_path):
                         print(f" - ERROR: Rule {rule_id} missing metadata from {package_name}.json.")
                         failed = True
                     if not rule_id in package_rules_from_csv[package_name]:
-                        print(
-                            f" - ERROR: Rule {rule_id} included in {package_name}.json but not marked as supportable in rules.csv.")
-                        failed = True
+                        superseded_legacy_rule = (
+                            standard_name == "MISRA-C-2012"
+                            and rule_id in misra_c_2025_rule_ids
+                            and rule_details["queries"]
+                            and all(
+                                "external/misra/legacy" in query["tags"]
+                                for query in rule_details["queries"]
+                            )
+                        )
+                        if not superseded_legacy_rule:
+                            print(
+                                f" - ERROR: Rule {rule_id} included in {package_name}.json but not marked as supportable in rules.csv.")
+                            failed = True
                     for query in rule_details["queries"]:
                         if standard_name in {"MISRA-C-2025", "MISRA-C-2012"} and not has_misra_c_edition_tag(standard_name, query["tags"]):
                             print(

@@ -15,11 +15,13 @@
 
 import cpp
 import codingstandards.c.misra
-import codingstandards.cpp.AlertReporting
 import codingstandards.c.Extensions
+import codingstandards.cpp.rules.languageextensions.LanguageExtensions
 
-from CCompilerExtension extension
-where
-  not isExcluded(MacroUnwrapper<CCompilerExtension>::unwrapElement(extension),
-    Language3Package::languageExtensionsShouldBeMinimizedQuery())
-select MacroUnwrapper<CCompilerExtension>::unwrapElement(extension), extension.getMessage()
+module LanguageExtensionsShouldBeMinimizedConfig implements LanguageExtensionsConfigSig {
+  Query getQuery() { result = Language5Package::languageExtensionsShouldBeMinimizedQuery() }
+
+  predicate useOriginalElement() { 1 = 0 }
+}
+
+import LanguageExtensions<LanguageExtensionsShouldBeMinimizedConfig>

@@ -20,6 +20,6 @@ import codingstandards.cpp.rules.declaredareservedidentifier.DeclaredAReservedId
 /** A query that reports reserved identifier declarations for MISRA C:2025 Rule 5.10. */
 class ReservedIdentifierDeclaredQuery extends DeclaredAReservedIdentifierSharedQuery {
   ReservedIdentifierDeclaredQuery() {
-    this = Declarations1Package::reservedIdentifierDeclaredQuery()
+    this = Declarations11Package::reservedIdentifierDeclaredQuery()
   }
 }

@@ -15,9 +15,13 @@
 
 import cpp
 import codingstandards.c.misra
-import codingstandards.cpp.AlertReporting
 import codingstandards.c.Extensions
+import codingstandards.cpp.rules.languageextensions.LanguageExtensions
 
-from CCompilerExtension e
-where not isExcluded(e, Language3Package::languageExtensionsShouldNotBeUsedQuery())
-select MacroUnwrapper<CCompilerExtension>::unwrapElement(e), e.getMessage()
+module LanguageExtensionsShouldNotBeUsedConfig implements LanguageExtensionsConfigSig {
+  Query getQuery() { result = Language3Package::languageExtensionsShouldNotBeUsedQuery() }
+
+  predicate useOriginalElement() { 1 = 1 }
+}
+
+import LanguageExtensions<LanguageExtensionsShouldNotBeUsedConfig>

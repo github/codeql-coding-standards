@@ -1,4 +1,4 @@
-- description: MISRA C 2025 (Strict)
+- description: MISRA C 2023 (Strict)
 - qlpack: codeql/misra-c-coding-standards
 - include:
     kind:
@@ -8,4 +8,4 @@
     - external/misra/strict
 - exclude:
     tags contain:
-    - external/misra/legacy
+    - external/misra/c/2025

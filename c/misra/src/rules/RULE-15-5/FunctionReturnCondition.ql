@@ -16,7 +16,7 @@
 
 import cpp
 import codingstandards.c.misra
-import codingstandards.c.misra.SinglePointOfExit
+import SinglePointOfExit
 
 from Function func, string message, ReturnStmt returnStmt
 where

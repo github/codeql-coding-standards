@@ -17,10 +17,14 @@
 
 import cpp
 import codingstandards.c.misra
-import codingstandards.c.misra.ReservedMacroNames
+import codingstandards.cpp.rules.reservedmacronameshared.ReservedMacroNameShared
 
-from PreprocessorDirective p, string name
-where
-  not isExcluded(p, Preprocessor4Package::defineAndUndefUsedOnReservedIdentifierOrMacroNameQuery()) and
-  name = getReservedMacroName(p)
-select p, "Reserved identifier '" + name + "' has been undefined or redefined."
+module DefineAndUndefUsedOnReservedIdentifierOrMacroNameConfig implements
+  ReservedMacroNameSharedConfigSig
+{
+  Query getQuery() {
+    result = Preprocessor4Package::defineAndUndefUsedOnReservedIdentifierOrMacroNameQuery()
+  }
+}
+
+import ReservedMacroNameShared<DefineAndUndefUsedOnReservedIdentifierOrMacroNameConfig>

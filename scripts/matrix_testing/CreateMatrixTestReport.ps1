@@ -62,8 +62,7 @@ All Parameters:
         Accept wildcard characters?  false
 
     -SuiteName <String>
-        For a suite, the suites we support. Valid values are 'CERT-C++' and
-        'AUTOSAR'.
+        For a suite, the standard to test, for example 'MISRA-C-2025'.
 
         Required?                    true
         Position?                    named
@@ -146,8 +145,7 @@ param(
     [string]
     $Configuration,
 
-    # For a suite, the suites we support. Valid values are 'CERT-C++' and
-    # 'AUTOSAR' and MISRA-C-2012, MISRA-C++-2023 and CERT-C
+    # For a suite, the standard to test.
     [Parameter(Mandatory, ParameterSetName = 'Suite')] 
     [ValidateSet("CERT-C++", "AUTOSAR", "MISRA-C-2012", "MISRA-C-2025", "CERT-C", "MISRA-C++-2023")]
     [string]
@@ -232,7 +230,7 @@ foreach ($s in $AVAILABLE_SUITES) {
 # filter the set down based on the selections 
 
 if ($Suite) {
-    $queriesToCheck = $allQueries | Where-Object { $_.__applicable_suites -contains $SuiteName }
+    $queriesToCheck = $allQueries | Where-Object { $_.__memberof_suite -eq $SuiteName }
 }
 elseif ($Package) {
     $queriesToCheck = $allQueries | Where-Object { $_.__memberof_package -eq $PackageName }
@@ -293,9 +291,6 @@ $jobRows = $queriesToCheck | ForEach-Object -ThrottleLimit $NumThreads -Parallel
     $CurrentQueryName = $q.short_name
     $CurrentPackageName = $q.__memberof_package
 
-    $testFile = Get-TestFile -RuleObject $q -Language $using:Language
-    $testFileName = Split-Path -Path $testFile -Leaf
-    $testQueryName = [IO.Path]::GetFileNameWithoutExtension($testFile)
 
     # all the test directories -- there may be more than one for a given rule 
     $testDirs = (Get-ATestDirectory -RuleObject $q -Language $using:Language)
@@ -330,7 +325,12 @@ $jobRows = $queriesToCheck | ForEach-Object -ThrottleLimit $NumThreads -Parallel
             # Push context 
             ###########################################################
 
-            $fileSet = Get-CompilerSpecificFiles -Configuration $using:Configuration -Language $using:Language -TestDirectory $testDirectory -Query $testQueryName
+            if ($q.shared_implementation_short_name) {      
+                $fileSet = (Get-CompilerSpecificFiles -Configuration $using:Configuration -Language $using:Language  -TestDirectory $testDirectory -Query $q.shared_implementation_short_name)            
+            }
+            else {
+                $fileSet = (Get-CompilerSpecificFiles -Configuration $using:Configuration -Language $using:Language  -TestDirectory $testDirectory -Query $CurrentQueryName)            
+            }
             
             if($fileSet){
                 $context = Push-CompilerSpecificFiles -Configuration $using:Configuration -Language $using:Language -FileSet $fileSet
@@ -380,7 +380,12 @@ $jobRows = $queriesToCheck | ForEach-Object -ThrottleLimit $NumThreads -Parallel
             # Actually do the qltest run. 
             # codeql test run <qltest file> --dataset "relpath"
 
-            $qlRefFile = Join-Path $rulePath $testFileName
+            if ($q.shared_implementation_short_name) {      
+                $qlRefFile = Join-Path $rulePath "$($q.shared_implementation_short_name).ql"
+            }
+            else {
+                $qlRefFile = Join-Path $rulePath "$CurrentQueryName.qlref" 
+            }
 
             Write-Host "codeql test run $qlRefFile --search-path . --dataset=`"$datasetRelPath`""
 

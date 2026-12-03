@@ -1,7 +1,5 @@
-- Default MISRA C suites now target MISRA C:2025; support remains incomplete.
-  Explicit 2023 and 2012 suites retain their guideline sets and query IDs.
-- The supported-rules report lists unchanged applicable guidelines under MISRA C:2025
-  while retaining their older-edition entries.
+- Added MISRA C:2025 suites; support remains incomplete. The default MISRA C
+  suites continue to target MISRA C:2023.
 - `RULE-15-5` - `SinglePointOfExit.ql`:
   - Disapplied by default; recategorization can reactivate the query.
 - When queries share a rule ID, recategorization changes only queries whose default

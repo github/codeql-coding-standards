@@ -13,10 +13,10 @@
 
 import cpp
 import codingstandards.c.misra
-import codingstandards.c.misra.ReservedMacroNames
+import codingstandards.cpp.rules.reservedmacronameshared.ReservedMacroNameShared
 
-from PreprocessorDirective directive, string name
-where
-  not isExcluded(directive, Preprocessor4Package::reservedMacroNameQuery()) and
-  name = getReservedMacroName(directive)
-select directive, "Reserved identifier '" + name + "' has been undefined or redefined."
+module ReservedMacroNameConfig implements ReservedMacroNameSharedConfigSig {
+  Query getQuery() { result = Preprocessor7Package::reservedMacroNameQuery() }
+}
+
+import ReservedMacroNameShared<ReservedMacroNameConfig>

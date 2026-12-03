@@ -217,10 +217,7 @@ def write_shared_implementation(package_name, rule_id, query, language_name, ql_
                     repo_root)).replace("\\", "/"))
 
 def write_non_shared_testfiles(rule_id, query, language_name, query_path, test_src_dir, src_pack_dir):
-    # A testref reuses existing coverage, so do not generate duplicate test files.
-    if test_src_dir.joinpath(query["short_name"] + ".testref").exists():
-        return
-    # Add qlref test file
+        # Add qlref test file
     print(
         rule_id + ": Writing out query test files to " + str(test_src_dir))
     with open(test_src_dir.joinpath(query["short_name"] + ".qlref"), "w", newline="\n") as f:
@@ -289,9 +286,6 @@ def generate_package_files(package_name: str) -> None:
                 # Identify the source pack for this standard
                 src_pack_dir = standard_dir.joinpath("src")
                 for rule_id, rule_details in rules.items():
-                    # Skip planned rules to avoid creating empty source and test directories.
-                    if not rule_details["queries"]:
-                        continue
                     # Identify and create the directories required for this rule
                     rule_src_dir = src_pack_dir.joinpath("rules").joinpath(rule_id)
                     rule_src_dir.mkdir(exist_ok=True, parents=True)

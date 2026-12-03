@@ -1,4 +1,4 @@
-/** Provides the exit detector shared by Advisory and Disapplied query wrappers. */
+/** Provides the exit detector used by the Rule 15.5 queries. */
 
 import cpp
 
