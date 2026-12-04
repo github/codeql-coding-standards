@@ -6,6 +6,7 @@
     - path-problem
 - exclude:
     tags contain:
+    - external/misra/c/2025
     - external/misra/audit
     - external/misra/strict
     - external/misra/default-disabled

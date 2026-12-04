@@ -8,5 +8,6 @@
     - external/misra/obligation/mandatory
 - exclude:
     tags contain:
+    - external/misra/c/2025
     - external/misra/audit
     - external/misra/default-disabled
