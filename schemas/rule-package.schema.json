@@ -335,7 +335,7 @@
                         "uniqueItems": true,
                         "anyOf": [
                             {
-                                "pattern": "^external/cwe/cwe-[0-9]{3}$"
+                                "pattern": "^external/cwe/cwe-[0-9]{3,4}$"
                             },
                             {
                                 "enum": [
