@@ -87,9 +87,7 @@ Each supported rule is implemented as one or more CodeQL queries, with each quer
 The datasheet _"CodeQL Coding Standards: supported rules"_, provided with each release, lists which rules are supported for that particular release, and the _scope of analysis_ for that rule.
 
 The generic MISRA C query suites select MISRA C:2023. Separate MISRA C:2025
-suites are under development and do not establish complete rule coverage or extend
-the functional-safety qualification scope. Use the supported-rules list for the
-selected release to determine its implemented coverage.
+suites are under development.
 
 [^1]: AUTOSAR C++ versions R22-11, R21-11, R20-11, R19-11 and R19-03 are all identical as indicated in the document change history.
 [^2]: The unimplemented supportable AUTOSAR rules are `A7-1-8` and `A8-2-1`. These rules require additional support in the CodeQL CLI to ensure the required information is available in the CodeQL database to identify violations of these rules.
@@ -294,7 +292,7 @@ codeql database analyze --format=sarifv2.1.0 --output=results.sarif <database> c
 
 The 2025 suites exclude superseded queries. For example, they use Rule 20.15 instead
 of Rule 21.1 and omit Rule 17.6, while the 2023 suites retain both older rules.
-Rule 17.5 array contracts remain checked in both editions. Run `codeql resolve queries`
+Run `codeql resolve queries`
 for the chosen suite to review its exact membership.
 
 ##### Supported SARIF versions
