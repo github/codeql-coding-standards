@@ -3,7 +3,9 @@ import cpp
 import RuleMetadata
 import codingstandards.cpp.exclusions.RuleMetadata
 
-newtype Declarations11Query = TReservedIdentifierDeclaredQuery()
+newtype Declarations11Query =
+  TReservedIdentifierDeclaredQuery() or
+  TExternalDeclarationOutsideHeaderQuery()
 
 predicate isDeclarations11QueryMetadata(Query query, string queryId, string ruleId, string category) {
   query =
@@ -14,6 +16,15 @@ predicate isDeclarations11QueryMetadata(Query query, string queryId, string rule
     "c/misra/reserved-identifier-declared" and
   ruleId = "RULE-5-10" and
   category = "required"
+  or
+  query =
+    // `Query` instance for the `externalDeclarationOutsideHeader` query
+    Declarations11Package::externalDeclarationOutsideHeaderQuery() and
+  queryId =
+    // `@id` for the `externalDeclarationOutsideHeader` query
+    "c/misra/external-declaration-outside-header" and
+  ruleId = "RULE-8-19" and
+  category = "advisory"
 }
 
 module Declarations11Package {
@@ -22,5 +33,12 @@ module Declarations11Package {
     result =
       // `Query` type for `reservedIdentifierDeclared` query
       TQueryC(TDeclarations11PackageQuery(TReservedIdentifierDeclaredQuery()))
+  }
+
+  Query externalDeclarationOutsideHeaderQuery() {
+    //autogenerate `Query` type
+    result =
+      // `Query` type for `externalDeclarationOutsideHeader` query
+      TQueryC(TDeclarations11PackageQuery(TExternalDeclarationOutsideHeaderQuery()))
   }
 }
