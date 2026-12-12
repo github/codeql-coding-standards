@@ -1,12 +1,5 @@
 import cpp
-import codingstandards.cpp.Extensions
-
-/**
- * Common base class for modeling compiler extensions.
- */
-abstract class CCompilerExtension extends CompilerExtension {
-  abstract string getMessage();
-}
+import codingstandards.cpp.rules.languageextensions.LanguageExtensions
 
 // Reference: https://gcc.gnu.org/onlinedocs/gcc/Other-Builtins.html#Other-Builtins
 abstract class CConditionalDefineExtension extends CCompilerExtension, PreprocessorIfdef {
