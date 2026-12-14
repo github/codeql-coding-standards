@@ -1,0 +1,2 @@
+- `RULE-15-1-4` - `NonStaticMemberNotInitBeforeUse.ql`:
+  - Stop reporting missing member initializers on constructors whose definitions are unavailable. Explicitly defaulted and compiler-generated constructors are still checked.

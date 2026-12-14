@@ -303,3 +303,11 @@ union UnionWithConstructor {
   // this is not implemented.
   UnionWithConstructor() {} // NON_COMPLIANT[False negative]
 };
+class DeclarationOnlyCtor {
+public:
+  DeclarationOnlyCtor(); // COMPLIANT: The constructor definition is not
+                         // available.
+
+private:
+  std::int32_t value;
+};
