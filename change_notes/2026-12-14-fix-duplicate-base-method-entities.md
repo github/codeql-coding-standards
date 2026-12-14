@@ -1,0 +1,2 @@
+- `RULE-6-4-2`, `A7-3-1` - `InheritedOverridableMemberFunction.ql`, `HiddenInheritedOverridableMemberFunction.ql`:
+  - Stop reporting an overridden base member function as hidden when CodeQL records it as several entities, for example one per link target.
