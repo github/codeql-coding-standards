@@ -1,0 +1,2 @@
+- `RULE-6-4-2`, `A7-3-1` - `InheritedOverridableMemberFunction.ql`:
+  - Stop reporting inherited virtual overloads as hidden when a using declaration makes them visible in the derived class.
