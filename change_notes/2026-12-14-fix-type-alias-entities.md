@@ -1,0 +1,2 @@
+- `RULE-6-9-1` - `TypeAliasesDeclaration.ql`:
+  - Stop reporting declarations that use the same alias when CodeQL records that alias as several entities, for example because a template argument is complete in one translation unit and incomplete in another. Aliases in anonymous namespaces are still compared as distinct aliases.

@@ -17,6 +17,20 @@
 import cpp
 import codingstandards.cpp.misra
 
+/**
+ * Holds if `a` and `b` are the same alias. An alias can have several database
+ * entities, for example when translation units see a template argument as
+ * complete in one and incomplete in another. Aliases with internal linkage are
+ * distinct even if they have the same name and base type.
+ */
+predicate sameAlias(TypedefType a, TypedefType b) {
+  a = b
+  or
+  a.getQualifiedName() = b.getQualifiedName() and
+  a.getBaseType() = b.getBaseType() and
+  not a.getNamespace().getParentNamespace*().isAnonymous()
+}
+
 from DeclarationEntry decl1, DeclarationEntry decl2, TypedefType t
 where
   not isExcluded(decl1, Declarations5Package::typeAliasesDeclarationQuery()) and
@@ -24,7 +38,7 @@ where
   not decl1 = decl2 and
   decl1.getDeclaration() = decl2.getDeclaration() and
   t.getATypeNameUse() = decl1 and
-  not t.getATypeNameUse() = decl2 and
+  not exists(TypedefType t2 | t2.getATypeNameUse() = decl2 and sameAlias(t, t2)) and
   //exception cases - we dont want to disallow struct typedef name use
   not t.getBaseType() instanceof Struct and
   not t.getBaseType() instanceof Enum
