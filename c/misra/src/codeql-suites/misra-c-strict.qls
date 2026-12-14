@@ -6,3 +6,6 @@
     - path-problem
     tags contain:
     - external/misra/strict
+- exclude:
+    tags contain:
+    - external/misra/c/2025

@@ -5,6 +5,19 @@ from pathlib import Path
 import sys
 import json
 
+
+def has_misra_c_edition_tag(standard_name, tags):
+    """Checks that the tags identify the metadata's MISRA C edition."""
+    if standard_name == "MISRA-C-2012":
+        return any(tag.startswith("external/misra/c/2012/") for tag in tags)
+    if standard_name == "MISRA-C-2025":
+        return any(
+            tag == "external/misra/c/2025" or tag.startswith("external/misra/c/2025/")
+            for tag in tags
+        )
+    raise ValueError(f"Unsupported MISRA C edition: {standard_name}")
+
+
 help_statement = """
 Usage: {script_name}
 
@@ -27,6 +40,7 @@ language_name = sys.argv[1]
 failed = False
 
 package_rules_from_csv = defaultdict(set)
+misra_c_2025_rule_ids = set()
 count = 0
 try:
     rules_file = open(rules_file_path, "r")
@@ -63,6 +77,8 @@ else:
                     failed = True
                 else:
                     package_rules_from_csv[package].add(rule_id)
+                    if language_name == "c" and standard == "MISRA-C-2025":
+                        misra_c_2025_rule_ids.add(rule_id)
                     count += 1
 
 print(f"Found {count} implementable rules, verifying.")
@@ -97,17 +113,27 @@ for rule_package_file_name in os.listdir(rule_packages_file_path):
                         print(f" - ERROR: Rule {rule_id} missing metadata from {package_name}.json.")
                         failed = True
                     if not rule_id in package_rules_from_csv[package_name]:
-                        print(
-                            f" - ERROR: Rule {rule_id} included in {package_name}.json but not marked as supportable in rules.csv.")
-                        failed = True
-                    for query in rule_details["queries"]:
-                        if standard_name == "MISRA-C-2012" and not any(tag for tag in query["tags"] if tag.startswith("external/misra/c/2012/")):
+                        superseded_legacy_rule = (
+                            standard_name == "MISRA-C-2012"
+                            and rule_id in misra_c_2025_rule_ids
+                            and rule_details["queries"]
+                            and all(
+                                "external/misra/legacy" in query["tags"]
+                                for query in rule_details["queries"]
+                            )
+                        )
+                        if not superseded_legacy_rule:
                             print(
-                                f' - ERROR: MISRA C 2012 query {query["short_name"]}.ql for Rule {rule_id} in {package_name}.json is missing a `external/misra/c/2012/...` tag.')
+                                f" - ERROR: Rule {rule_id} included in {package_name}.json but not marked as supportable in rules.csv.")
                             failed = True
-                        if not standard_name == "MISRA-C-2012" and any(tag for tag in query["tags"] if tag.startswith("external/misra/c/2012/")):
+                    for query in rule_details["queries"]:
+                        if standard_name in {"MISRA-C-2025", "MISRA-C-2012"} and not has_misra_c_edition_tag(standard_name, query["tags"]):
                             print(
-                                f' - ERROR: {standard_name} query {query["short_name"]}.ql for Rule {rule_id} in {package_name}.json has a spurious `external/misra/c/2012/...` tag.')
+                                f' - ERROR: {standard_name} query {query["short_name"]}.ql for Rule {rule_id} in {package_name}.json is missing a matching MISRA C edition tag.')
+                            failed = True
+                        if standard_name not in {"MISRA-C-2025", "MISRA-C-2012"} and any(tag for tag in query["tags"] if tag.startswith("external/misra/c/")):
+                            print(
+                                f' - ERROR: {standard_name} query {query["short_name"]}.ql for Rule {rule_id} in {package_name}.json has a spurious `external/misra/c/...` tag.')
                             failed = True
                         if standard_name == "CERT-C" or standard_name == "CERT-C++":
                             expected_properties = [

@@ -56,11 +56,13 @@
           "precision": "high",
           "severity": "warning",
           "short_name": "DefineAndUndefUsedOnReservedIdentifierOrMacroName",
+          "shared_implementation_short_name": "ReservedMacroNameShared",
           "tags": [
             "correctness",
             "readability",
             "maintainability",
-            "external/misra/c/2012/third-edition-first-revision"
+            "external/misra/c/2012/third-edition-first-revision",
+            "external/misra/legacy"
           ]
         }
       ],
