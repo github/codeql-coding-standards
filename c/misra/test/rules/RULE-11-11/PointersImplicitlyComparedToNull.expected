@@ -1,0 +1,10 @@
+| test.c:20:12:20:14 | (...) | Pointer implicitly compared to NULL. |
+| test.c:28:10:28:10 | p | Pointer implicitly compared to NULL. |
+| test.c:31:9:31:9 | p | Pointer implicitly compared to NULL. |
+| test.c:34:10:34:10 | p | Pointer implicitly compared to NULL. |
+| test.c:60:7:60:8 | f1 | Pointer implicitly compared to NULL. |
+| test.c:63:7:63:8 | g1 | Pointer implicitly compared to NULL. |
+| test.c:86:3:86:4 | g1 | Pointer implicitly compared to NULL. |
+| test.c:97:7:97:12 | call to expression | Pointer implicitly compared to NULL. |
+| test.c:103:7:103:17 | get_handler | Pointer implicitly compared to NULL. |
+| test.c:109:7:109:17 | call to get_handler | Pointer implicitly compared to NULL. |
