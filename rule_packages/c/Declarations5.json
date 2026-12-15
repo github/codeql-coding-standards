@@ -117,10 +117,14 @@
           "short_name": "DefinitionsInHeader",
           "tags": [
             "correctness",
+            "maintainability",
             "external/misra/c/2025"
           ],
           "implementation_scope": {
-            "description": "Reports tentative file-scope declarations in included files of any extension. Excludes extern declarations and initialized definitions."
+            "description": "Reports tentative file-scope declarations in included files of any extension. Excludes extern declarations and initialized definitions.",
+            "items": [
+              "A tentative definition in a header is not reported if it is initialized in another translation unit. Such programs are non-standard and only link with common symbol extensions such as `-fcommon`."
+            ]
           }
         }
       ],
