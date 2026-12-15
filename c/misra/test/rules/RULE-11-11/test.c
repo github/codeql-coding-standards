@@ -1,5 +1,5 @@
-#include <stdlib.h>
 #include <stdbool.h>
+#include <stdlib.h>
 
 int *p;
 int f1();
@@ -15,23 +15,23 @@ struct S {
 typedef int (*handler_t)(void);
 handler_t get_handler(void);
 
-void f0(void){
-    (bool) (p != NULL); // COMPLIANT
-    (bool) (p); // NON_COMPLIANT
+void f0(void) {
+  (bool)(p != NULL); // COMPLIANT
+  (bool)(p);         // NON_COMPLIANT
 
-    if (p == 0) // COMPLIANT
+  if (p == 0) // COMPLIANT
     return;
 
-    if (p == NULL) // COMPLIANT
+  if (p == NULL) // COMPLIANT
     return;
 
-    if (!p) // NON_COMPLIANT
+  if (!p) // NON_COMPLIANT
     return;
 
-    if (p) // NON_COMPLIANT
+  if (p) // NON_COMPLIANT
     return;
 
-    if (!p && *p == 7) // NON_COMPLIANT
+  if (!p && *p == 7) // NON_COMPLIANT
     return;
 }
 
@@ -51,7 +51,7 @@ void f2(void) {
   if (g1 == 0) // COMPLIANT
     return;
 
-  if (g2 == NULL) //COMPLIANT
+  if (g2 == NULL) // COMPLIANT
     return;
 
   if (g1 != 0x0) // COMPLIANT
@@ -106,7 +106,7 @@ void f6(void) {
   if (get_handler() == 0) // COMPLIANT
     return;
 
-  if (get_handler()) // NON_COMPLIANT - implicit 
+  if (get_handler()) // NON_COMPLIANT - implicit
     return;
 
   if (get_handler() == (handler_t)0) // COMPLIANT
