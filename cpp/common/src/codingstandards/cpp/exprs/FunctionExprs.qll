@@ -28,19 +28,6 @@ class SimpleFunctionAccess extends FunctionExpr, FunctionAccess {
 }
 
 /**
- * A C/C++ call (which is an expression) which is performed through a variable of function pointer type.
- */
-class VariableFunctionAccess extends FunctionExpr, VariableCall {
-  override Element getFunction() { result = this.getTarget() }
-
-  override string describe() {
-    result = "Variable of function pointer type " + this.getTarget().getName()
-  }
-
-  override FunctionCall getACall() { result.getTarget() = this.getTarget() }
-}
-
-/**
  * An access of a variable that has a function pointer type is also a function expression, for which
  * we can track certain properties of the function.
  */

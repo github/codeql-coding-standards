@@ -94,7 +94,7 @@ void f6(void) {
   if (s.fp() == NULL) // COMPLIANT
     return;
 
-  if (s.fp()) // NON_COMPLIANT
+  if (s.fp) // NON_COMPLIANT
     return;
 
   if (get_handler == 0) // COMPLIANT - missing parentheses
