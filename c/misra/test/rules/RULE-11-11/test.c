@@ -57,10 +57,10 @@ void f2(void) {
   if (g1 != 0x0) // COMPLIANT
     return;
 
-  if (f1) // NON-COMPLIANT - implicit comparison
+  if (f1) // NON_COMPLIANT - implicit comparison
     return;
 
-  if (g1) // NON-COMPLIANT - implicit comparison
+  if (g1) // NON_COMPLIANT - implicit comparison
     return;
 }
 
@@ -83,7 +83,7 @@ void f4(void) {
 void f5(void) {
   g1 + 0;     // COMPLIANT - not a comparison
   g1 == g2;   // COMPLIANT - not comparing to constant
-  g1 ? 1 : 0; // NON-COMPLIANT - implicit comparison
+  g1 ? 1 : 0; // NON_COMPLIANT - implicit comparison
 }
 
 void f6(void) {
