@@ -1,0 +1,2 @@
+| test.c:2:1:2:44 | #define READ_NEXT(a,i) consume(i, a[i + 1]) | Access of parameter 'i' is not appropriately delimited in macro 'READ_NEXT'. |
+| test.c:4:1:4:21 | #define IDENTITY(x) x | Access of parameter 'x' is not appropriately delimited in macro 'IDENTITY'. |

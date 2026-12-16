@@ -67,7 +67,7 @@ c,MISRA-C-2025,Edition2025,RULE-17-3,Yes,Expand,Yes,Easy
 c,MISRA-C-2025,Edition2025,RULE-17-5,Yes,Merge,Yes,Medium
 c,MISRA-C-2025,Edition2025,RULE-17-6,Yes,Merge,Yes,Easy
 c,MISRA-C-2025,Edition2025,RULE-19-3,Yes,New,No,Very Hard
-c,MISRA-C-2025,Edition2025,RULE-20-7,Yes,Refine,No,Hard
+c,MISRA-C-2025,Edition2025,RULE-20-7,Yes,Refine,Yes,Hard
 c,MISRA-C-2025,Edition2025,RULE-20-15,Yes,Renumber,Yes,Easy
 c,MISRA-C-2025,Edition2025,RULE-21-1,Yes,Renumber,Yes,Easy
 c,MISRA-C-2025,Edition2025,RULE-21-2,Yes,Renumber,Yes,Easy

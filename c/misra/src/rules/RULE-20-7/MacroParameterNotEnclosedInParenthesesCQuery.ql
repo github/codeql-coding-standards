@@ -1,9 +1,9 @@
 /**
  * @id c/misra/macro-parameter-not-enclosed-in-parentheses-c-query
- * @name RULE-20-7: Expressions resulting from the expansion of macro parameters shall be enclosed in parentheses
- * @description In the definition of a function-like macro, each instance of a parameter shall be
- *              enclosed in parentheses, otherwise the result of preprocessor macro substitition may
- *              not be as expected.
+ * @name RULE-20-7: Expressions resulting from the expansion of macro parameters shall be delimited
+ * @description When a function-like macro parameter is used as an expression, it shall be
+ *              delimited; otherwise, the result of preprocessor macro substitution may not be
+ *              as expected.
  * @kind problem
  * @precision high
  * @problem.severity warning
@@ -11,6 +11,7 @@
  *       correctness
  *       readability
  *       external/misra/c/2012/third-edition-first-revision
+ *       external/misra/c/2025
  *       external/misra/obligation/required
  */
 
@@ -23,4 +24,6 @@ class MacroParameterNotEnclosedInParenthesesCQueryQuery extends MacroParameterNo
   MacroParameterNotEnclosedInParenthesesCQueryQuery() {
     this = Preprocessor5Package::macroParameterNotEnclosedInParenthesesCQueryQuery()
   }
+
+  override predicate acceptsAdditionalMisraDelimiters() { any() }
 }

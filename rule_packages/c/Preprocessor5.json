@@ -66,9 +66,9 @@
       },
       "queries": [
         {
-          "description": "In the definition of a function-like macro, each instance of a parameter shall be enclosed in parentheses, otherwise the result of preprocessor macro substitition may not be as expected.",
+          "description": "In the definition of a function-like macro, each instance of a parameter shall be delimited, otherwise the result of preprocessor macro substitition may not be as expected.",
           "kind": "problem",
-          "name": "Expressions resulting from the expansion of macro parameters shall be enclosed in parentheses",
+          "name": "Expressions resulting from the expansion of macro parameters shall be delimited",
           "precision": "high",
           "severity": "warning",
           "short_name": "MacroParameterNotEnclosedInParenthesesCQuery",
@@ -76,10 +76,11 @@
           "tags": [
             "correctness",
             "readability",
-            "external/misra/c/2012/third-edition-first-revision"
+            "external/misra/c/2012/third-edition-first-revision",
+            "external/misra/c/2025"
           ],
           "implementation_scope": {
-            "description": "This query checks for every instance of a parameter to be enclosed in parentheses regardless of whether the expansion of that parameter forms an expression or not.",
+            "description": "This query checks for every instance of a parameter to be delimited regardless of whether the expansion of that parameter forms an expression or not.",
             "items": []
           }
         }
