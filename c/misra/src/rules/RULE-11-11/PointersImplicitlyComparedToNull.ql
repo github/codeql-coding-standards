@@ -15,9 +15,6 @@
 import cpp
 import codingstandards.c.misra
 import codingstandards.cpp.exprs.FunctionExprs
-import codingstandards.cpp.exprs.Guards
-
-final class FinalElement = Element;
 
 predicate isPointerType(Type t) {
   t.getUnspecifiedType() instanceof PointerType or
@@ -32,8 +29,8 @@ class PointerTypeExpression extends Expr {
   }
 }
 
-class RelevantGuardCondition extends GuardCondition {
-  RelevantGuardCondition() {
+class ImplicitComparison extends PointerTypeExpression {
+  ImplicitComparison() {
     //operand of logical operator
     exists(BinaryLogicalOperation b | b.getAnOperand() = this)
     or
@@ -58,14 +55,6 @@ class ImplicitBoolConversion extends PointerTypeExpression {
       conv.getType().getUnspecifiedType() instanceof BoolType and
       conv.getExpr() = this
     )
-  }
-}
-
-class ImplicitComparison extends FinalElement, RelevantGuardCondition instanceof PointerTypeExpression
-{
-  ImplicitComparison() {
-    this.valueControlsEdge(_, _, _) and
-    not super.getParent() instanceof ComparisonOperation
   }
 }
 

@@ -115,3 +115,7 @@ void f6(void) {
   if (get_handler()() == 0) // COMPLIANT
     return;
 }
+
+int ret_neg_pointer(int *ptr) {
+  return !ptr; // NON_COMPLIANT
+}
