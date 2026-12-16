@@ -6,3 +6,12 @@
 
 #define TRAILING(x) 0, x // NON_COMPLIANT: x has no right delimiter.
 #define LEADING(x) x, 0  // NON_COMPLIANT: x has no left delimiter.
+
+#define MACRO(X, Y) (X * Y)        // NON_COMPLIANT
+#define MACROTWO(X, Y) ((X) * (Y)) // COMPLIANT
+#define MACROTHREE(X) a##X *(X)    // COMPLIANT
+// Y is a member name; (X).(Y) is invalid.
+#define MACROFOUR(X, Y) (X).Y // COMPLIANT[FALSE_POSITIVE]
+
+#define MACROFIVE(Y) MACROSIX(Y) // COMPLIANT
+#define MACROSIX(X) ((X) + 1)    // COMPLIANT

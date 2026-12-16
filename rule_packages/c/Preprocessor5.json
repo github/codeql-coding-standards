@@ -72,7 +72,6 @@
           "precision": "high",
           "severity": "warning",
           "short_name": "MacroParameterNotEnclosedInParenthesesCQuery",
-          "shared_implementation_short_name": "MacroParameterNotEnclosedInParentheses",
           "tags": [
             "correctness",
             "readability",

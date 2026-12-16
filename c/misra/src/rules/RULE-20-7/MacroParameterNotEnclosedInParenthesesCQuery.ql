@@ -17,13 +17,13 @@
 
 import cpp
 import codingstandards.c.misra
-import codingstandards.cpp.rules.macroparameternotenclosedinparentheses.MacroParameterNotEnclosedInParentheses
+import codingstandards.cpp.MacroParameterDelimiting
 
-class MacroParameterNotEnclosedInParenthesesCQueryQuery extends MacroParameterNotEnclosedInParenthesesSharedQuery
-{
-  MacroParameterNotEnclosedInParenthesesCQueryQuery() {
-    this = Preprocessor5Package::macroParameterNotEnclosedInParenthesesCQueryQuery()
-  }
-
-  override predicate acceptsAdditionalMisraDelimiters() { any() }
-}
+from FunctionLikeMacro m, string param
+where
+  not isExcluded(m, Preprocessor5Package::macroParameterNotEnclosedInParenthesesCQueryQuery()) and
+  // Square brackets, braces, and commas also count as delimiters.
+  hasUndelimitedParameterUse(m, param, "\\[{,", "\\]\\[},")
+select m,
+  "Access of parameter '" + param + "' is not appropriately delimited in macro '" + m.getName() +
+    "'."

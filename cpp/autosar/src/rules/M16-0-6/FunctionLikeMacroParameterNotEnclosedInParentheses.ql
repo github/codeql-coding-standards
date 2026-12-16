@@ -17,11 +17,12 @@
 
 import cpp
 import codingstandards.cpp.autosar
-import codingstandards.cpp.rules.macroparameternotenclosedinparentheses.MacroParameterNotEnclosedInParentheses
+import codingstandards.cpp.MacroParameterDelimiting
 
-class MacroParameterNotEnclosedInParenthesesCQueryQuery extends MacroParameterNotEnclosedInParenthesesSharedQuery
-{
-  MacroParameterNotEnclosedInParenthesesCQueryQuery() {
-    this = MacrosPackage::functionLikeMacroParameterNotEnclosedInParenthesesQuery()
-  }
-}
+from FunctionLikeMacro m, string param
+where
+  not isExcluded(m, MacrosPackage::functionLikeMacroParameterNotEnclosedInParenthesesQuery()) and
+  hasUnparenthesizedParameterUse(m, param)
+select m,
+  "Accesses of parameter '" + param + "' are not always enclosed in parentheses in the macro " +
+    m.getName() + "."

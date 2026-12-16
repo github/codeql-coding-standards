@@ -1,0 +1,2 @@
+| test.cpp:1:1:1:24 | #define OPEN_PAREN(x) (x | Accesses of parameter 'x' are not always enclosed in parentheses in the macro OPEN_PAREN. |
+| test.cpp:2:1:2:25 | #define CLOSE_PAREN(x) x) | Accesses of parameter 'x' are not always enclosed in parentheses in the macro CLOSE_PAREN. |
