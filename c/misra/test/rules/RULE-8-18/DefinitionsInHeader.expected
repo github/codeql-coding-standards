@@ -1,0 +1,3 @@
+| sample.h:3:5:3:20 | definition of header_tentative | Tentative definition of 'header_tentative' appears in a header file. |
+| sample.h:4:12:4:24 | definition of static_object | Tentative definition of 'static_object' appears in a header file. |
+| sample.h:6:5:6:25 | declaration of initialized_in_source | Tentative definition of 'initialized_in_source' appears in a header file. |
