@@ -8,3 +8,5 @@
 | test.cpp:20:1:21:52 | #define BADMACROMANYPARAMSNOTALLPARENTH(X,Y,Z) (X) + Y + Z < 0 ? (X) + (Y) + (Z) : -(X) + Y + Z)) | Accesses of parameter 'Z' are not always enclosed in parentheses in the macro BADMACROMANYPARAMSNOTALLPARENTH. |
 | test.cpp:29:1:29:37 | #define BADMACROVARIADICBAD(X,__VA_ARGS__...) X | Accesses of parameter 'X' are not always enclosed in parentheses in the macro BADMACROVARIADICBAD. |
 | test.cpp:34:1:35:29 | #define MACROFUNCTIONNAMEWITHPARAMSUBSTRBAD(x) function_with_x_name(x + 1) | Accesses of parameter 'x' are not always enclosed in parentheses in the macro MACROFUNCTIONNAMEWITHPARAMSUBSTRBAD. |
+| test.cpp:37:1:37:24 | #define OPEN_PAREN(x) (x | Accesses of parameter 'x' are not always enclosed in parentheses in the macro OPEN_PAREN. |
+| test.cpp:38:1:38:25 | #define CLOSE_PAREN(x) x) | Accesses of parameter 'x' are not always enclosed in parentheses in the macro CLOSE_PAREN. |

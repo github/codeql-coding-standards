@@ -20,19 +20,30 @@ abstract class MacroParameterNotEnclosedInParenthesesSharedQuery extends Query {
 
 MacroParameterNotEnclosedInParenthesesSharedQuery getQuery() { any() }
 
-query predicate problems(FunctionLikeMacro m, string message) {
-  exists(string param, string squishedBody, string left, string right |
-    not isExcluded(m, getQuery()) and
-    param = m.getAParameter() and
+/**
+ * Holds if `body` uses `param` without delimiters, apart from uses with `#` or `##`.
+ * `left` and `right` are additional regex character-class fragments for each side.
+ */
+bindingset[body, param, left, right]
+private predicate hasUndelimitedUse(string body, string param, string left, string right) {
+  exists(string squishedBody |
     //chop out identifiers that contain a substring matching our parameter identifier (i.e., wrapped in other valid identifier characters)
     squishedBody =
-      m.getBody()
-          .regexpReplaceAll("([\\w]*" + param + "[\\w]+)|([\\w]+" + param + "[\\w]*)", "")
+      body.regexpReplaceAll("([\\w]*" + param + "[\\w]+)|([\\w]+" + param + "[\\w]*)", "")
           .replaceAll(" ", "") and
     (
-      squishedBody.regexpMatch(".*[^\\(" + left + "]" + param + ".*") or
-      squishedBody.regexpMatch(".*" + param + "[^\\)" + right + "].*") or
-      squishedBody.regexpMatch("^" + param + "$")
+      // Missing left delimiter, as in `1 + x`.
+      squishedBody.regexpMatch(".*[^\\(" + left + "]" + param + ".*")
+      or
+      // Missing right delimiter, as in `x + 1`.
+      squishedBody.regexpMatch(".*" + param + "[^\\)" + right + "].*")
+      or
+      // Check replacement-list boundaries, as in `x)`, `(x`, or `x` alone.
+      squishedBody.length() >= param.length() and
+      (
+        squishedBody.prefix(param.length()) = param or
+        squishedBody.suffix(squishedBody.length() - param.length()) = param
+      )
     ) and
     not (
       //case where param is right hand side operand to either # or ## operator
@@ -40,7 +51,15 @@ query predicate problems(FunctionLikeMacro m, string message) {
       or
       //case where param is left hand side operand to either # or ## operator
       squishedBody.regexpMatch(".*" + param + "\\#{1,2}?.*")
-    ) and
+    )
+  )
+}
+
+query predicate problems(FunctionLikeMacro m, string message) {
+  exists(string param, string left, string right |
+    not isExcluded(m, getQuery()) and
+    param = m.getAParameter() and
+    hasUndelimitedUse(m.getBody(), param, left, right) and
     if getQuery().acceptsAdditionalMisraDelimiters()
     then (
       left = "\\[{," and

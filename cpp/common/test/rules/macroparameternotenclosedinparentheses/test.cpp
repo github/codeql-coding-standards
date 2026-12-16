@@ -33,3 +33,6 @@
 
 #define MACROFUNCTIONNAMEWITHPARAMSUBSTRBAD(x)                                 \
   function_with_x_name(x + 1) // NON_COMPLIANT
+
+#define OPEN_PAREN(x) (x  // NON_COMPLIANT: x has no right delimiter.
+#define CLOSE_PAREN(x) x) // NON_COMPLIANT: x has no left delimiter.
