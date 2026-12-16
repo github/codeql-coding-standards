@@ -1,9 +1,9 @@
 /**
  * @id c/misra/macro-parameter-not-enclosed-in-parentheses-c-query
  * @name RULE-20-7: Expressions resulting from the expansion of macro parameters shall be delimited
- * @description When a function-like macro parameter is used as an expression, it shall be
- *              delimited; otherwise, the result of preprocessor macro substitution may not be
- *              as expected.
+ * @description In the definition of a function-like macro, each instance of a parameter shall be
+ *              delimited, otherwise the result of preprocessor macro substitition may not be as
+ *              expected.
  * @kind problem
  * @precision high
  * @problem.severity warning
