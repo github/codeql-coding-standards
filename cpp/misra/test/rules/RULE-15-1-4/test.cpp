@@ -303,3 +303,52 @@ union UnionWithConstructor {
   // this is not implemented.
   UnionWithConstructor() {} // NON_COMPLIANT[False negative]
 };
+
+class DeclarationOnlyCtor {
+public:
+  DeclarationOnlyCtor(); // COMPLIANT: The constructor definition is not
+                         // available.
+
+private:
+  std::int32_t value;
+};
+
+class OutOfLineCtorUninit {
+public:
+  OutOfLineCtorUninit();
+
+private:
+  std::int32_t value;
+};
+OutOfLineCtorUninit::OutOfLineCtorUninit() {} // NON_COMPLIANT
+
+class OutOfLineCtorInit {
+public:
+  OutOfLineCtorInit();
+
+private:
+  std::int32_t value;
+};
+OutOfLineCtorInit::OutOfLineCtorInit() : value(0) {} // COMPLIANT
+
+template <class T> class TemplateCtorUninit {
+public:
+  TemplateCtorUninit() {} // NON_COMPLIANT
+
+private:
+  std::int32_t value;
+};
+static_assert(sizeof(TemplateCtorUninit<int>) > 0);
+
+template <class T> class TemplateCtorUnevaluated {
+public:
+  TemplateCtorUnevaluated() {} // NON_COMPLIANT
+
+private:
+  T value;
+};
+static_assert(!noexcept(TemplateCtorUnevaluated<std::int32_t>()));
+
+class ImplicitCtorUninit { // NON_COMPLIANT
+  std::int32_t value;
+};

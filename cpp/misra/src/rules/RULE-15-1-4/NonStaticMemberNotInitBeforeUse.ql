@@ -110,6 +110,16 @@ class IncompleteConstructor extends Constructor, IncompleteInitialization {
 
   IncompleteConstructor() {
     checkedField = this.getDeclaringType().getAField() and
+    // A declaration alone does not tell us how the constructor initializes fields.
+    // Constructors from class templates are still checked, because CodeQL records
+    // their bodies only when they are instantiated.
+    (
+      this.hasDefinition() or
+      this.isDefaulted() or
+      this.isCompilerGenerated() or
+      this.isFromUninstantiatedTemplate(_) or
+      this.isFromTemplateInstantiation(_)
+    ) and
     not ctorInitializesCheckedField(this, checkedField) and
     // aggregate classes are allowed and do not initialize members
     not isAggregateClass(getDeclaringType()) and
