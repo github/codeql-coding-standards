@@ -9,3 +9,4 @@
 | test.c:103:7:103:17 | get_handler | Pointer implicitly compared to NULL. |
 | test.c:109:7:109:17 | call to get_handler | Pointer implicitly compared to NULL. |
 | test.c:120:11:120:13 | ptr | Pointer implicitly compared to NULL. |
+| test.c:125:7:125:7 | a | Pointer implicitly compared to NULL. |

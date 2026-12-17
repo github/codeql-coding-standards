@@ -119,3 +119,9 @@ void f6(void) {
 int ret_neg_pointer(int *ptr) {
   return !ptr; // NON_COMPLIANT
 }
+
+void array_test() {
+  int a[2];
+  if (a) // NON_COMPLIANT
+    return;
+}

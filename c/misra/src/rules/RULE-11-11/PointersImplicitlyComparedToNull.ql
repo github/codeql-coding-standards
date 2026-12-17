@@ -25,6 +25,7 @@ predicate isPointerType(Type t) {
 class PointerTypeExpression extends Expr {
   PointerTypeExpression() {
     isPointerType(this.getType()) or
+    this.getType().getUnspecifiedType() instanceof ArrayType or
     this instanceof FunctionExpr
   }
 }
