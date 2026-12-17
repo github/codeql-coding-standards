@@ -27,6 +27,7 @@ import Contracts7
 import DeadCode
 import DeadCode2
 import Declarations1
+import Declarations11
 import Declarations2
 import Declarations3
 import Declarations4
@@ -55,6 +56,7 @@ import Language1
 import Language2
 import Language3
 import Language4
+import Language5
 import Memory1
 import Memory2
 import Memory3
@@ -70,6 +72,7 @@ import Preprocessor3
 import Preprocessor4
 import Preprocessor5
 import Preprocessor6
+import Preprocessor7
 import SideEffects1
 import SideEffects2
 import SideEffects3
@@ -82,6 +85,7 @@ import Statements3
 import Statements4
 import Statements5
 import Statements6
+import Statements7
 import Static
 import Strings1
 import Strings2
@@ -117,6 +121,7 @@ newtype TCQuery =
   TDeadCodePackageQuery(DeadCodeQuery q) or
   TDeadCode2PackageQuery(DeadCode2Query q) or
   TDeclarations1PackageQuery(Declarations1Query q) or
+  TDeclarations11PackageQuery(Declarations11Query q) or
   TDeclarations2PackageQuery(Declarations2Query q) or
   TDeclarations3PackageQuery(Declarations3Query q) or
   TDeclarations4PackageQuery(Declarations4Query q) or
@@ -145,6 +150,7 @@ newtype TCQuery =
   TLanguage2PackageQuery(Language2Query q) or
   TLanguage3PackageQuery(Language3Query q) or
   TLanguage4PackageQuery(Language4Query q) or
+  TLanguage5PackageQuery(Language5Query q) or
   TMemory1PackageQuery(Memory1Query q) or
   TMemory2PackageQuery(Memory2Query q) or
   TMemory3PackageQuery(Memory3Query q) or
@@ -160,6 +166,7 @@ newtype TCQuery =
   TPreprocessor4PackageQuery(Preprocessor4Query q) or
   TPreprocessor5PackageQuery(Preprocessor5Query q) or
   TPreprocessor6PackageQuery(Preprocessor6Query q) or
+  TPreprocessor7PackageQuery(Preprocessor7Query q) or
   TSideEffects1PackageQuery(SideEffects1Query q) or
   TSideEffects2PackageQuery(SideEffects2Query q) or
   TSideEffects3PackageQuery(SideEffects3Query q) or
@@ -172,6 +179,7 @@ newtype TCQuery =
   TStatements4PackageQuery(Statements4Query q) or
   TStatements5PackageQuery(Statements5Query q) or
   TStatements6PackageQuery(Statements6Query q) or
+  TStatements7PackageQuery(Statements7Query q) or
   TStaticPackageQuery(StaticQuery q) or
   TStrings1PackageQuery(Strings1Query q) or
   TStrings2PackageQuery(Strings2Query q) or
@@ -207,6 +215,7 @@ predicate isQueryMetadata(Query query, string queryId, string ruleId, string cat
   isDeadCodeQueryMetadata(query, queryId, ruleId, category) or
   isDeadCode2QueryMetadata(query, queryId, ruleId, category) or
   isDeclarations1QueryMetadata(query, queryId, ruleId, category) or
+  isDeclarations11QueryMetadata(query, queryId, ruleId, category) or
   isDeclarations2QueryMetadata(query, queryId, ruleId, category) or
   isDeclarations3QueryMetadata(query, queryId, ruleId, category) or
   isDeclarations4QueryMetadata(query, queryId, ruleId, category) or
@@ -235,6 +244,7 @@ predicate isQueryMetadata(Query query, string queryId, string ruleId, string cat
   isLanguage2QueryMetadata(query, queryId, ruleId, category) or
   isLanguage3QueryMetadata(query, queryId, ruleId, category) or
   isLanguage4QueryMetadata(query, queryId, ruleId, category) or
+  isLanguage5QueryMetadata(query, queryId, ruleId, category) or
   isMemory1QueryMetadata(query, queryId, ruleId, category) or
   isMemory2QueryMetadata(query, queryId, ruleId, category) or
   isMemory3QueryMetadata(query, queryId, ruleId, category) or
@@ -250,6 +260,7 @@ predicate isQueryMetadata(Query query, string queryId, string ruleId, string cat
   isPreprocessor4QueryMetadata(query, queryId, ruleId, category) or
   isPreprocessor5QueryMetadata(query, queryId, ruleId, category) or
   isPreprocessor6QueryMetadata(query, queryId, ruleId, category) or
+  isPreprocessor7QueryMetadata(query, queryId, ruleId, category) or
   isSideEffects1QueryMetadata(query, queryId, ruleId, category) or
   isSideEffects2QueryMetadata(query, queryId, ruleId, category) or
   isSideEffects3QueryMetadata(query, queryId, ruleId, category) or
@@ -262,6 +273,7 @@ predicate isQueryMetadata(Query query, string queryId, string ruleId, string cat
   isStatements4QueryMetadata(query, queryId, ruleId, category) or
   isStatements5QueryMetadata(query, queryId, ruleId, category) or
   isStatements6QueryMetadata(query, queryId, ruleId, category) or
+  isStatements7QueryMetadata(query, queryId, ruleId, category) or
   isStaticQueryMetadata(query, queryId, ruleId, category) or
   isStrings1QueryMetadata(query, queryId, ruleId, category) or
   isStrings2QueryMetadata(query, queryId, ruleId, category) or
