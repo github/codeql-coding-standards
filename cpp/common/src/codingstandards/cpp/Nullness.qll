@@ -25,7 +25,14 @@ module NullPointerToPointerMemberExpressionFlow =
 module NullValueToAssignmentConfig implements DataFlow::ConfigSig {
   predicate isSource(DataFlow::Node source) { source.asExpr() instanceof NullValue }
 
-  predicate isSink(DataFlow::Node sink) { exists(Assignment a | a.getRValue() = sink.asExpr()) }
+  predicate isSink(DataFlow::Node sink) {
+    // Only assignments to pointers-to-members are relevant. Tracking null values to every
+    // assignment does not scale to large codebases.
+    exists(Assignment a |
+      a.getRValue() = sink.asExpr() and
+      a.getLValue().(VariableAccess).getTarget().getUnspecifiedType() instanceof PointerToMemberType
+    )
+  }
 }
 
 module NullValueToAssignmentFlow = DataFlow::Global<NullValueToAssignmentConfig>;
