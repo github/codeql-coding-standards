@@ -1,0 +1,23 @@
+{
+  "MISRA-C-2025": {
+    "RULE-11-11": {
+      "properties": {
+        "obligation": "required"
+      },
+      "queries": [
+        {
+          "description": "Implicit comparison of pointers to NULL can be harder to read and may lead to unintended behavior.",
+          "kind": "problem",
+          "name": "Pointers shall not be implicitly compared to NULL",
+          "precision": "very-high",
+          "severity": "error",
+          "short_name": "PointersImplicitlyComparedToNull",
+          "tags": [
+            "correctness",
+            "external/misra/c/2025"]
+        }
+      ],
+      "title": "Pointers shall not be implicitly compared to NULL"
+    }
+  }
+}

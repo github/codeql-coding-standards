@@ -62,8 +62,7 @@ All Parameters:
         Accept wildcard characters?  false
 
     -SuiteName <String>
-        For a suite, the suites we support. Valid values are 'CERT-C++' and
-        'AUTOSAR'.
+        For a suite, the standard to test, for example 'MISRA-C-2025'.
 
         Required?                    true
         Position?                    named
@@ -146,10 +145,9 @@ param(
     [string]
     $Configuration,
 
-    # For a suite, the suites we support. Valid values are 'CERT-C++' and
-    # 'AUTOSAR' and MISRA-C-2012, MISRA-C++-2023 and CERT-C
+    # For a suite, the standard to test.
     [Parameter(Mandatory, ParameterSetName = 'Suite')] 
-    [ValidateSet("CERT-C++", "AUTOSAR", "MISRA-C-2012", "CERT-C", "MISRA-C++-2023")]
+    [ValidateSet("CERT-C++", "AUTOSAR", "MISRA-C-2012", "MISRA-C-2025", "CERT-C", "MISRA-C++-2023")]
     [string]
     $SuiteName,
 

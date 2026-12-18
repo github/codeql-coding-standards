@@ -1,0 +1,2 @@
+ - `A5-5-1`, `OOP55-CPP`, `RULE-4-1-3` - `UninitializedStaticPointerToMemberUse.ql`, `MemberAccessWithUninitializedStaticPointerToMember.ql`, `UninitializedStaticPointerToMemberUndefinedBehavior.ql`:
+   - Improved performance on large codebases by only tracking null values to assignments to pointers-to-members.
