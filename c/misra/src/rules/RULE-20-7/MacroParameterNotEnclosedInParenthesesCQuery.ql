@@ -1,9 +1,9 @@
 /**
  * @id c/misra/macro-parameter-not-enclosed-in-parentheses-c-query
- * @name RULE-20-7: Expressions resulting from the expansion of macro parameters shall be enclosed in parentheses
+ * @name RULE-20-7: Expressions resulting from the expansion of macro parameters shall be delimited
  * @description In the definition of a function-like macro, each instance of a parameter shall be
- *              enclosed in parentheses, otherwise the result of preprocessor macro substitition may
- *              not be as expected.
+ *              delimited, otherwise the result of preprocessor macro substitition may not be as
+ *              expected.
  * @kind problem
  * @precision high
  * @problem.severity warning
@@ -11,16 +11,19 @@
  *       correctness
  *       readability
  *       external/misra/c/2012/third-edition-first-revision
+ *       external/misra/c/2025
  *       external/misra/obligation/required
  */
 
 import cpp
 import codingstandards.c.misra
-import codingstandards.cpp.rules.macroparameternotenclosedinparentheses.MacroParameterNotEnclosedInParentheses
+import codingstandards.cpp.MacroParameterDelimiting
 
-class MacroParameterNotEnclosedInParenthesesCQueryQuery extends MacroParameterNotEnclosedInParenthesesSharedQuery
-{
-  MacroParameterNotEnclosedInParenthesesCQueryQuery() {
-    this = Preprocessor5Package::macroParameterNotEnclosedInParenthesesCQueryQuery()
-  }
-}
+from FunctionLikeMacro m, string param
+where
+  not isExcluded(m, Preprocessor5Package::macroParameterNotEnclosedInParenthesesCQueryQuery()) and
+  // Square brackets, braces, and commas also count as delimiters.
+  hasUndelimitedParameterUse(m, param, "\\[{,", "\\]\\[},")
+select m,
+  "Access of parameter '" + param + "' is not appropriately delimited in macro '" + m.getName() +
+    "'."

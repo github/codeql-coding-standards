@@ -1,0 +1,6 @@
+| test.c:2:1:2:44 | #define READ_NEXT(a,i) consume(i, a[i + 1]) | Access of parameter 'i' is not appropriately delimited in macro 'READ_NEXT'. |
+| test.c:5:1:5:21 | #define IDENTITY(x) x | Access of parameter 'x' is not appropriately delimited in macro 'IDENTITY'. |
+| test.c:7:1:7:24 | #define TRAILING(x) 0, x | Access of parameter 'x' is not appropriately delimited in macro 'TRAILING'. |
+| test.c:8:1:8:23 | #define LEADING(x) x, 0 | Access of parameter 'x' is not appropriately delimited in macro 'LEADING'. |
+| test.c:10:1:10:27 | #define MACRO(X,Y) (X * Y) | Access of parameter 'X' is not appropriately delimited in macro 'MACRO'. |
+| test.c:10:1:10:27 | #define MACRO(X,Y) (X * Y) | Access of parameter 'Y' is not appropriately delimited in macro 'MACRO'. |
