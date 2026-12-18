@@ -25,6 +25,29 @@
         }
       ],
       "title": "A reserved identifier or reserved macro name shall not be declared"
+    },
+    "RULE-8-19": {
+      "properties": {
+        "obligation": "advisory"
+      },
+      "queries": [
+        {
+          "description": "Declaring external interfaces outside the file scope of a header bypasses the shared interface and can lead to inconsistent declarations.",
+          "kind": "problem",
+          "name": "There should be no external declarations in a source file",
+          "precision": "high",
+          "severity": "recommendation",
+          "short_name": "ExternalDeclarationOutsideHeader",
+          "tags": [
+            "maintainability",
+            "external/misra/c/2025"
+          ],
+          "implementation_scope": {
+            "description": "Checks explicit, non-defining declarations of objects and functions with external linkage. Header files are identified by inclusion, regardless of filename extension. CodeQL's include graph combines inclusions seen across the analyzed build, so a file that is both included and compiled is treated as a header."
+          }
+        }
+      ],
+      "title": "There should be no external declarations in a source file"
     }
   }
 }

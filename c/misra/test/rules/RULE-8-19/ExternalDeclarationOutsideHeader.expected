@@ -1,0 +1,9 @@
+| interface.h:12:7:12:25 | declaration of header_block_object | The external declaration of 'header_block_object' appears at block scope. |
+| interface.h:13:8:13:28 | declaration of header_block_function | The external declaration of 'header_block_function' appears at block scope. |
+| test.c:4:12:4:23 | declaration of first_object | The external declaration of 'first_object' appears outside a header file. |
+| test.c:4:26:4:38 | declaration of second_object | The external declaration of 'second_object' appears outside a header file. |
+| test.c:5:6:5:20 | declaration of source_function | The external declaration of 'source_function' appears outside a header file. |
+| test.c:6:26:6:38 | declaration of thread_object | The external declaration of 'thread_object' appears outside a header file. |
+| test.c:7:26:7:37 | declaration of macro_object | The external declaration of 'macro_object' appears outside a header file. |
+| test.c:10:12:10:24 | declaration of shared_object | The external declaration of 'shared_object' appears outside a header file. |
+| test.c:21:14:21:25 | declaration of first_object | The external declaration of 'first_object' appears at block scope. |
