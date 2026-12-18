@@ -351,3 +351,12 @@ void instantiateTemplates() {
   TemplateOutOfLineInit<int> c(1);
   TemplateDelegating<int> d;
 }
+
+template <typename T> class UninstantiatedDelegating {
+public:
+  UninstantiatedDelegating() : UninstantiatedDelegating(T{}) {} // COMPLIANT
+  UninstantiatedDelegating(T) : member(0) {}                    // COMPLIANT
+
+private:
+  int member;
+};
