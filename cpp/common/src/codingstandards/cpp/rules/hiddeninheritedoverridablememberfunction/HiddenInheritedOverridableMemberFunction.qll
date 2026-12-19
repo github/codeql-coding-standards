@@ -41,11 +41,6 @@ query predicate problems(
         hiddenDecl.getDeclaration().(MemberFunction).getAnOverridingFunction() = overridingFunc and
         overridingFunc.getDeclaringType() = overridingDecl.getDeclaration().getDeclaringType()
       )
-    ) and
-    // and the hidden declaration isn't explicitly brought in scope through a using declaration.
-    not exists(UsingDeclarationEntry ude |
-      ude.getDeclaration() = hiddenDecl.getDeclaration() and
-      ude.getEnclosingElement() = overridingDecl.getDeclaration().getDeclaringType()
     )
     or
     // 2. if the overriding declaration doesn't override a base member function but has the same name
@@ -54,6 +49,11 @@ query predicate problems(
     overridingDecl.getName() = hiddenDecl.getName() and
     overridingDecl.getDeclaration().getDeclaringType().getABaseClass() =
       hiddenDecl.getDeclaration().getDeclaringType()
+  ) and
+  // A using declaration can make a base overload visible in either branch.
+  not exists(UsingDeclarationEntry ude |
+    ude.getDeclaration() = hiddenDecl.getDeclaration() and
+    ude.getEnclosingElement() = overridingDecl.getDeclaration().getDeclaringType()
   ) and
   message =
     "Declaration for member '" + overridingDecl.getName() +

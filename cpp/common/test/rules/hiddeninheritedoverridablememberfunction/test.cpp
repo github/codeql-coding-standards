@@ -92,3 +92,15 @@ class C7 : public C1 {
 
   void f4(int); // COMPLIANT
 };
+
+class C8 : public C1 {
+public:
+  using C1::f2;
+  void f2(const char *); // COMPLIANT: The base overloads remain visible.
+};
+
+void useBaseOverloads(C8 &obj) {
+  obj.f2(0);
+  obj.f2(0.0);
+  obj.f2(S1{});
+}
