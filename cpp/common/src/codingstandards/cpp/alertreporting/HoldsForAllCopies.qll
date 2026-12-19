@@ -57,27 +57,20 @@ module HoldsForAllCopies<CandidateElementSig CandidateElement, ElementSetSig Ele
     s.getLocation().hasLocationInfo(filepath, startline, startcolumn, endline, endcolumn)
   }
 
-  final private class MyElement = ElementSet;
-
   /**
-   * A `Element` that appears at the same location as a candidate element.
+   * Holds if a non-candidate copy occurs at `filepath` from `startline` and `startcolumn`
+   * to `endline` and `endcolumn`, outside a nested macro expansion.
    */
-  private class RelevantElement extends MyElement {
-    CandidateElement e;
-
-    RelevantElement() {
-      exists(string filepath, int startline, int startcolumn, int endline, int endcolumn |
-        hasLocation(this, filepath, startline, startcolumn, endline, endcolumn) and
-        hasLocation(e, filepath, startline, startcolumn, endline, endcolumn)
-      ) and
-      // Not within a macro expansion, as we cannot match up instances by location in that
-      // case
-      isNotWithinMacroExpansion(this) and
-      // Ignore catch handlers, as they occur at the same location as the catch block
-      not this instanceof Handler
-    }
-
-    CandidateElement getCandidateElement() { result = e }
+  private predicate hasNonCandidateCopy(
+    string filepath, int startline, int startcolumn, int endline, int endcolumn
+  ) {
+    exists(ElementSet copy |
+      hasLocation(copy, filepath, startline, startcolumn, endline, endcolumn) and
+      isNotWithinMacroExpansion(copy) and
+      // Ignore catch handlers, as they occur at the same location as the catch block.
+      not copy instanceof Handler and
+      not copy instanceof CandidateElement
+    )
   }
 
   newtype TResultElements =
@@ -85,12 +78,9 @@ module HoldsForAllCopies<CandidateElementSig CandidateElement, ElementSetSig Ele
       string filepath, int startline, int startcolumn, int endline, int endcolumn
     ) {
       exists(CandidateElement s |
-        hasLocation(s, filepath, startline, startcolumn, endline, endcolumn) and
-        // All relevant elements that occur at the same location are candidates
-        forall(RelevantElement relevantElement | s = relevantElement.getCandidateElement() |
-          relevantElement instanceof CandidateElement
-        )
-      )
+        hasLocation(s, filepath, startline, startcolumn, endline, endcolumn)
+      ) and
+      not hasNonCandidateCopy(filepath, startline, startcolumn, endline, endcolumn)
     }
 
   /**
