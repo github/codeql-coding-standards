@@ -92,3 +92,18 @@ class C7 : public C1 {
 
   void f4(int); // COMPLIANT
 };
+
+#define DECLARE_OVERLOADS(name)                                                \
+  virtual void name(int);                                                      \
+  virtual void name(double);
+
+class C8 {
+public:
+  // Both overloads have the same location but different signatures.
+  DECLARE_OVERLOADS(f5)
+};
+
+class C9 : public C8 {
+public:
+  void f5(int) override; // NON_COMPLIANT
+};

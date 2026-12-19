@@ -12,6 +12,20 @@ abstract class HiddenInheritedOverridableMemberFunctionSharedQuery extends Query
 
 Query getQuery() { result instanceof HiddenInheritedOverridableMemberFunctionSharedQuery }
 
+/**
+ * Holds if `f` and `g` are the same function. CodeQL can record one function as
+ * several entities, for example one per link target; these share a complete
+ * mangled name.
+ */
+private predicate sameFunction(Function f, Function g) {
+  f = g
+  or
+  exists(@mangledname name |
+    mangled_name(unresolveElement(f), name, true) and
+    mangled_name(unresolveElement(g), name, true)
+  )
+}
+
 private class OverridingDeclaration extends FunctionDeclarationEntry {
   OverridingDeclaration() { this.getDeclaration().hasDefinition() implies not this.isDefinition() }
 }
@@ -37,14 +51,17 @@ query predicate problems(
     exists(FunctionDeclarationEntry overridenDecl |
       overridingDecl.getDeclaration().(MemberFunction).overrides(overridenDecl.getDeclaration()) and
       overridenDecl.getDeclaration().getAnOverload() = hiddenDecl.getDeclaration() and
-      not exists(MemberFunction overridingFunc |
-        hiddenDecl.getDeclaration().(MemberFunction).getAnOverridingFunction() = overridingFunc and
+      // Another entity of the overridden function is not an overload of it.
+      not sameFunction(overridenDecl.getDeclaration(), hiddenDecl.getDeclaration()) and
+      not exists(MemberFunction hidden, MemberFunction overridingFunc |
+        sameFunction(hidden, hiddenDecl.getDeclaration()) and
+        hidden.getAnOverridingFunction() = overridingFunc and
         overridingFunc.getDeclaringType() = overridingDecl.getDeclaration().getDeclaringType()
       )
     ) and
     // and the hidden declaration isn't explicitly brought in scope through a using declaration.
     not exists(UsingDeclarationEntry ude |
-      ude.getDeclaration() = hiddenDecl.getDeclaration() and
+      sameFunction(ude.getDeclaration(), hiddenDecl.getDeclaration()) and
       ude.getEnclosingElement() = overridingDecl.getDeclaration().getDeclaringType()
     )
     or
