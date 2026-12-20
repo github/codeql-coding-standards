@@ -48,6 +48,7 @@ class EffectiveCategory extends TEffectiveCategory {
 }
 
 class Query extends TQuery {
+  cached
   string getQueryId() {
     CPPRuleMetadata::isQueryMetadata(this, result, _, _)
     or
@@ -56,6 +57,7 @@ class Query extends TQuery {
     this = TQueryTestDummy() and result = "cpp/test/dummy"
   }
 
+  cached
   string getRuleId() {
     CPPRuleMetadata::isQueryMetadata(this, _, result, _)
     or
@@ -64,6 +66,7 @@ class Query extends TQuery {
     this = TQueryTestDummy() and result = "cpp-test-dummy"
   }
 
+  cached
   string getCategory() {
     CPPRuleMetadata::isQueryMetadata(this, _, _, result)
     or

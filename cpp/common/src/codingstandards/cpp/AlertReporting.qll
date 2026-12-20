@@ -12,9 +12,16 @@ signature class ResultType extends Element;
 module MacroUnwrapper<ResultType ResultElement> {
   /**
    * Gets a macro invocation that applies to the result element.
+   *
+   * This is equivalent to `result.getAnAffectedElement() = re`, but looks up the underlying
+   * relations from `re`, so that the full affected element relation is not computed.
    */
+  bindingset[re]
+  pragma[inline_late]
   private MacroInvocation getAMacroInvocation(ResultElement re) {
-    result.getAnAffectedElement() = re
+    inmacroexpansion(unresolveElement(re), underlyingElement(result))
+    or
+    macrolocationbind(underlyingElement(result), re.getLocation()) and result != re
   }
 
   private MacroInvocation getASubsumedMacroInvocation(ResultElement re) {

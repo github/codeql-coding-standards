@@ -39,11 +39,11 @@ predicate returnValueDependsOnAliasParameter(AliasParameter p) {
     exists(VariableAccess va | va.getTarget() = p | ret.getAChild+() = va)
   )
   or
-  exists(FunctionCall call, ReturnStmt ret, int i, AliasParameter q |
+  exists(FunctionCall call, ReturnStmt ret, Expr arg, AliasParameter q |
     ret = p.getFunction().getBlock().getAStmt() and call.getEnclosingFunction() = p.getFunction()
   |
-    DataFlow::localFlow(DataFlow::parameterNode(p), DataFlow::exprNode(call.getArgument(i))) and
-    q = call.getTarget().getParameter(i) and
+    DataFlow::localFlow(DataFlow::parameterNode(p), DataFlow::exprNode(arg)) and
+    isArgumentForParameter(call, arg, q) and
     returnValueDependsOnAliasParameter(q) and
     TaintTracking::localTaint(DataFlow::exprNode(call), DataFlow::exprNode(ret.getExpr()))
   )

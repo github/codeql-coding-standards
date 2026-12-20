@@ -7,6 +7,7 @@
 import cpp
 import codingstandards.cpp.types.Pointers
 import codingstandards.c.Variable
+private import codingstandards.cpp.OutOfBounds as CppOutOfBounds
 import codingstandards.cpp.Allocations
 import codingstandards.cpp.Overflow
 import codingstandards.cpp.PossiblyUnsafeStringOperation
@@ -25,6 +26,9 @@ module OOB {
     result.regexpMatch("^(?:__.*_+)?" + name + "(?:_[^s].*)?$")
   }
 
+  /** Gets a function with a given library name or an internal variant of it. */
+  predicate getLibraryFunction = CppOutOfBounds::OOB::getLibraryFunction/1;
+
   /**
    * MISRA-C Rule 21.17 function table of names and parameter indices
    * which covers functions from <string.h> that rely on null-terminated strings.
@@ -40,7 +44,7 @@ module OOB {
   private Function libraryFunctionNameParamTableSimpleString(
     string name, int dst, int src, int src_sz, int dst_sz
   ) {
-    result.getName() = getNameOrInternalName(name) and
+    result = getLibraryFunction(name) and
     src_sz = -1 and
     dst_sz = -1 and
     (
@@ -100,7 +104,7 @@ module OOB {
   ) {
     result = libraryFunctionNameParamTableSimpleString(name, dst, src, src_sz, dst_sz)
     or
-    result.getName() = getNameOrInternalName(name) and
+    result = getLibraryFunction(name) and
     (
       name = ["fgets", "fgetws"] and
       dst = 0 and

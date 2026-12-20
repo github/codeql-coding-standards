@@ -216,11 +216,18 @@ Expr getAnEffect(Expr base) {
   // void bar(int * base) {
   //  foo(base);
   //}
-  exists(FunctionCall call, int i |
-    DataFlow::localFlow(DataFlow::exprNode(base), DataFlow::exprNode(call.getArgument(i)))
+  exists(Expr arg, AliasParameter p |
+    DataFlow::localFlow(DataFlow::exprNode(base), DataFlow::exprNode(arg)) and
+    isArgumentForParameter(_, arg, p)
   |
-    result = call.getTarget().getParameter(i).(AliasParameter).getAnEffect()
+    result = p.getAnEffect()
   )
+}
+
+/** Holds if `arg` is the argument of `call` that is passed to parameter `p`. */
+pragma[nomagic]
+predicate isArgumentForParameter(FunctionCall call, Expr arg, Parameter p) {
+  exists(int i | arg = call.getArgument(i) and p = call.getTarget().getParameter(i))
 }
 
 /** A side effect happing as part of a subexpression that can result in unexpected/unspecified behavior when unsequenced. */

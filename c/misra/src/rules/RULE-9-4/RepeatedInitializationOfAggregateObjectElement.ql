@@ -97,7 +97,7 @@ predicate hasMultipleInitializerExprsForSameIndex(ArrayAggregateLiteral root, Ex
  * This predicate is therefore unable to distinguish the individual duplicate expressions.
  */
 predicate hasMultipleInitializerExprsForSameField(ClassAggregateLiteral root, Field f) {
-  count(root.getAFieldExpr(f)) > 1
+  strictcount(root.getAFieldExpr(f)) > 1
 }
 
 from

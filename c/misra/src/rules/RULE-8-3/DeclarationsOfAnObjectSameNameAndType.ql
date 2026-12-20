@@ -16,21 +16,25 @@ import cpp
 import codingstandards.c.misra
 import codingstandards.cpp.types.Compatible
 
+/** Holds if `v` has qualified name `name` and link target `target`, as a field or global. */
+pragma[noinline]
+private predicate objectKey(Variable v, string name, LinkTarget target, boolean isField) {
+  name = v.getQualifiedName() and
+  (
+    isField = false and target = v.(GlobalVariable).getALinkTarget()
+    or
+    isField = true and target = v.(Field).getDeclaringType().(Class).getALinkTarget()
+  )
+}
+
+/** Holds if `decl1` and `decl2` are distinct declarations of the same object. */
 predicate relevantPair(VariableDeclarationEntry decl1, VariableDeclarationEntry decl2) {
   not decl1 = decl2 and
   not decl1.getVariable().getDeclaringType().isAnonymous() and
-  // Declarations are for the same qualified name
-  // Note: decl1.getVariable() = decl2.getVariable() does not work for common cases where an aliased
-  //       type is used.
-  decl1.getVariable().getQualifiedName() = decl2.getVariable().getQualifiedName() and
-  // As we use qualified name, require that they share a common link target to ensure they are
-  // for the same object
-  (
-    decl1.getVariable().(GlobalVariable).getALinkTarget() =
-      decl2.getVariable().(GlobalVariable).getALinkTarget()
-    or
-    decl1.getVariable().(Field).getDeclaringType().(Class).getALinkTarget() =
-      decl2.getVariable().(Field).getDeclaringType().(Class).getALinkTarget()
+  // Matching by variable identity would miss declarations that use type aliases.
+  exists(string name, LinkTarget target, boolean isField |
+    objectKey(decl1.getVariable(), name, target, isField) and
+    objectKey(decl2.getVariable(), name, target, isField)
   )
 }
 
