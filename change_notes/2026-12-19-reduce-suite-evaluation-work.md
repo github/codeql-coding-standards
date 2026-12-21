@@ -1,0 +1,15 @@
+- All C and C++ suites: cache rule metadata across queries.
+- `ARR30-C`, `ARR38-C`, `RULE-21-17`, `RULE-21-18`, `RULE-8-7-1` - `DoNotFormOutOfBoundsPointersOrArraySubscripts.ql`, `LibraryFunctionArgumentOutOfBounds.ql`, `StringFunctionPointerArgumentOutOfBounds.ql`, `StringLibrarySizeArgumentOutOfBounds.ql`, `PointerArgumentToCstringFunctionIsInvalid.ql`:
+  - Match library functions by name component before checking for internal name variants.
+- `RULE-8-3` - `DeclarationsOfAnObjectSameNameAndType.ql`:
+  - Match declarations by qualified name, link target and object kind before comparing types.
+- `RULE-9-4` - `RepeatedInitializationOfAggregateObjectElement.ql`:
+  - Avoid counting initializers for fields that are not initialized in an aggregate.
+- Macro reporting, including `DIR-4-15` (MISRA C) and `DIR-0-3-1` (MISRA C++):
+  - Look up macro invocations only for candidate results.
+- `RULE-2-2` and `RULE-8-13` (MISRA C):
+  - Check for a copy without the finding instead of pairing up all copies.
+- Shared side-effect analysis, including `EXP30-C` and `EXP50-CPP`:
+  - Match arguments by call and parameter position instead of joining all calls by position.
+- `ENV31-C` - `EnvPointerIsInvalidAfterCertainOperations.ql`:
+  - Compute control flow reachability forward from environment-modifying calls only.

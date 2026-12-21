@@ -210,3 +210,12 @@ void f2() {
   addInfThenCastToInt(middleInf); // NON_COMPLIANT
   addNaNThenCastToInt(middleNaN); // COMPLIANT
 }
+
+#define CAST_INFINITY_IN_MACRO_BODY ((int)(1.0 / 0.0))
+#define RETURN_MACRO_ARGUMENT(value) (value)
+
+void testMacroSinks(void) {
+  CAST_INFINITY_IN_MACRO_BODY; // NON_COMPLIANT: Infinity cast in macro body
+  RETURN_MACRO_ARGUMENT(
+      (int)(1.0 / 0.0)); // NON_COMPLIANT: Infinity cast in macro argument
+}

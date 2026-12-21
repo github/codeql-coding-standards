@@ -30,6 +30,10 @@ class EnvModifyingCall extends FunctionCall {
   }
 }
 
+/** Gets a control flow node reachable from `call`. */
+pragma[nomagic]
+ControlFlowNode getAReachableNode(EnvModifyingCall call) { result = call.getASuccessor+() }
+
 from VariableAccess va, MainFunction main, EnvModifyingCall call, Parameter envp
 where
   not isExcluded(va, Contracts1Package::envPointerIsInvalidAfterCertainOperationsQuery()) and
@@ -37,7 +41,7 @@ where
   main.getNumberOfParameters() >= 3 and
   envp = main.getParameter(2) and
   va.getTarget() = envp and
-  va = call.getASuccessor+()
+  va = getAReachableNode(call)
 select va,
   "Accessing " + va +
     " following a $@ is invalid because the optional $@ argument is present in main.", call,

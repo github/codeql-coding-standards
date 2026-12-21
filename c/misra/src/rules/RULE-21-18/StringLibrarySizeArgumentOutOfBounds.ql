@@ -20,8 +20,8 @@ import codingstandards.c.OutOfBounds
 
 class RULE_21_18_Subset_FC extends OOB::BufferAccessLibraryFunctionCall {
   RULE_21_18_Subset_FC() {
-    this.getTarget().getName() =
-      OOB::getNameOrInternalName([
+    this.getTarget() =
+      OOB::getLibraryFunction([
           "mem" + ["chr", "cmp", "cpy", "move", "set"], "str" + ["ncat", "ncmp", "ncpy", "xfrm"]
         ])
   }

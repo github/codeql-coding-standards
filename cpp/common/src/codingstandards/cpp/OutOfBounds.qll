@@ -30,6 +30,18 @@ module OOB {
     result.regexpMatch("^(?:__.*_+)?" + name + "(?:_[^s].*)?$")
   }
 
+  /** Gets an underscore-separated component of the name of `f`. */
+  pragma[noinline]
+  private string getNameComponent(Function f) { result = f.getName().splitAt("_", _) }
+
+  /** Gets a function with library name `name` or an internal variant of it. */
+  bindingset[name]
+  Function getLibraryFunction(string name) {
+    // Match the first component of the library name, even after a prefix like `__builtin___`.
+    getNameComponent(result) = name.splitAt("_", 0) and
+    result.getName() = getNameOrInternalName(name)
+  }
+
   /**
    * MISRA-C Rule 21.17 function table of names and parameter indices
    * which covers functions from <string.h> that rely on null-terminated strings.
@@ -45,7 +57,7 @@ module OOB {
   private Function libraryFunctionNameParamTableSimpleString(
     string name, int dst, int src, int src_sz, int dst_sz
   ) {
-    result.getName() = getNameOrInternalName(name) and
+    result = getLibraryFunction(name) and
     src_sz = -1 and
     dst_sz = -1 and
     (
@@ -105,7 +117,7 @@ module OOB {
   ) {
     result = libraryFunctionNameParamTableSimpleString(name, dst, src, src_sz, dst_sz)
     or
-    result.getName() = getNameOrInternalName(name) and
+    result = getLibraryFunction(name) and
     (
       name = ["fgets", "fgetws"] and
       dst = 0 and

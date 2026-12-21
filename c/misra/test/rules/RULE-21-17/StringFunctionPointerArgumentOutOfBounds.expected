@@ -24,3 +24,5 @@
 | test.c:111:5:111:10 | call to strtok | The $@ passed to strtok is null. | test.c:111:18:111:21 | 0 | argument | test.c:111:18:111:21 | 0 |  |
 | test.c:113:5:113:10 | call to strtok | The $@ passed to strtok might not be null-terminated. | test.c:113:12:113:18 | ca5_bad | argument | test.c:113:12:113:18 | ca5_bad |  |
 | test.c:117:5:117:10 | call to strtok | The $@ passed to strtok might not be null-terminated. | test.c:117:22:117:28 | ca6_bad | argument | test.c:117:22:117:28 | ca6_bad |  |
+| test.c:127:3:127:24 | call to __builtin___strcpy_chk | The size of the $@ passed to __builtin___strcpy_chk is 6 bytes, but the size of the $@ is only 5 bytes. | test.c:127:33:127:39 | test1 | read buffer | test.c:127:26:127:30 | small | write buffer |
+| test.c:128:3:128:10 | call to strtok_r | The $@ passed to strtok_r is null. | test.c:128:19:128:22 | 0 | argument | test.c:128:19:128:22 | 0 |  |

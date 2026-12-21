@@ -57,39 +57,19 @@ module HoldsForAllCopies<CandidateElementSig CandidateElement, ElementSetSig Ele
     s.getLocation().hasLocationInfo(filepath, startline, startcolumn, endline, endcolumn)
   }
 
-  final private class MyElement = ElementSet;
-
-  /**
-   * A `Element` that appears at the same location as a candidate element.
-   */
-  private class RelevantElement extends MyElement {
-    CandidateElement e;
-
-    RelevantElement() {
-      exists(string filepath, int startline, int startcolumn, int endline, int endcolumn |
-        hasLocation(this, filepath, startline, startcolumn, endline, endcolumn) and
-        hasLocation(e, filepath, startline, startcolumn, endline, endcolumn)
-      ) and
-      // Not within a macro expansion, as we cannot match up instances by location in that
-      // case
-      isNotWithinMacroExpansion(this) and
-      // Ignore catch handlers, as they occur at the same location as the catch block
-      not this instanceof Handler
-    }
-
-    CandidateElement getCandidateElement() { result = e }
-  }
-
   newtype TResultElements =
     TLogicalResultElement(
       string filepath, int startline, int startcolumn, int endline, int endcolumn
     ) {
       exists(CandidateElement s |
-        hasLocation(s, filepath, startline, startcolumn, endline, endcolumn) and
-        // All relevant elements that occur at the same location are candidates
-        forall(RelevantElement relevantElement | s = relevantElement.getCandidateElement() |
-          relevantElement instanceof CandidateElement
-        )
+        hasLocation(s, filepath, startline, startcolumn, endline, endcolumn)
+      ) and
+      not exists(ElementSet copy |
+        hasLocation(copy, filepath, startline, startcolumn, endline, endcolumn) and
+        isNotWithinMacroExpansion(copy) and
+        // Ignore catch handlers: they share the catch block's location.
+        not copy instanceof Handler and
+        not copy instanceof CandidateElement
       )
     }
 

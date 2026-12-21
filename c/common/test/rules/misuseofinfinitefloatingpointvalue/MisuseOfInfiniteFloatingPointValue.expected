@@ -25,6 +25,8 @@ problems
 | test.c:175:32:175:32 | p | test.c:193:13:194:15 | ... / ... | test.c:175:27:175:32 | p | Possibly infinite float value $@ computed in function $@ flows to cast to integer. | test.c:193:13:194:15 | ... / ... | from division by zero | test.c:192:6:192:7 | f2 | f2 |
 | test.c:175:32:175:32 | p | test.c:204:19:204:27 | ... / ... | test.c:175:27:175:32 | p | Possibly infinite float value $@ computed in function $@ flows to cast to integer. | test.c:204:19:204:27 | ... / ... | from division by zero | test.c:192:6:192:7 | f2 | f2 |
 | test.c:185:18:185:18 | p | test.c:200:25:200:33 | ... / ... | test.c:185:13:185:18 | p | Possibly infinite float value $@ computed in function $@ flows to cast to integer. | test.c:200:25:200:33 | ... / ... | from division by zero | test.c:192:6:192:7 | f2 | f2 |
+| test.c:214:1:214:54 | #define CAST_INFINITY_IN_MACRO_BODY ((int)(1.0 / 0.0)) | test.c:218:3:218:29 | ... / ... | test.c:218:3:218:29 | ... / ... | Possibly infinite float value $@ flows to cast to integer. | test.c:218:3:218:29 | ... / ... | from division by zero | test.c:217:6:217:19 | testMacroSinks | testMacroSinks |
+| test.c:220:13:220:21 | ... / ... | test.c:220:7:220:22 | ... / ... | test.c:220:7:220:22 | ... / ... | Possibly infinite float value $@ flows to cast to integer. | test.c:220:13:220:21 | ... / ... | from division by zero | test.c:217:6:217:19 | testMacroSinks | testMacroSinks |
 edges
 | test.c:8:14:8:20 | ... / ... | test.c:8:14:8:20 | ... / ... | provenance |  |
 | test.c:8:14:8:20 | ... / ... | test.c:9:14:9:16 | - ... | provenance | Config |
@@ -110,4 +112,6 @@ nodes
 | test.c:206:21:206:31 | ... + ... | semmle.label | ... + ... |
 | test.c:208:13:208:21 | middleInf | semmle.label | middleInf |
 | test.c:210:23:210:31 | middleInf | semmle.label | middleInf |
+| test.c:218:3:218:29 | ... / ... | semmle.label | ... / ... |
+| test.c:220:7:220:22 | ... / ... | semmle.label | ... / ... |
 subpaths

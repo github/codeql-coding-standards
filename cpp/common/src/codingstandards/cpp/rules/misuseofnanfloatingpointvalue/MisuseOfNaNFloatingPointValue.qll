@@ -170,6 +170,13 @@ module InvalidNaNFlow = DataFlow::Global<InvalidNaNUsage>;
 
 import InvalidNaNFlow::PathGraph
 
+/** An expression that receives a potentially invalid NaN value. */
+private class NaNSinkExpr extends Expr {
+  NaNSinkExpr() {
+    exists(InvalidNaNUsage usage | InvalidNaNFlow::flow(_, usage) and this = usage.asExpr())
+  }
+}
+
 abstract class MisuseOfNaNFloatingPointValueSharedQuery extends Query { }
 
 Query getQuery() { result instanceof MisuseOfNaNFloatingPointValueSharedQuery }
@@ -184,7 +191,7 @@ query predicate problems(
     not InvalidNaNFlow::PathGraph::edges(sink, _, _, _) and
     not sourceExpr.isFromTemplateInstantiation(_) and
     not usage.asExpr().isFromTemplateInstantiation(_) and
-    elem = MacroUnwrapper<Expr>::unwrapElement(sink.getNode().asExpr()) and
+    elem = MacroUnwrapper<NaNSinkExpr>::unwrapElement(usage.asExpr()) and
     usage = sink.getNode() and
     sourceExpr = source.getNode().asExpr() and
     sourceString = source.getNode().asExpr().(PotentiallyNaNExpr).getReason() and

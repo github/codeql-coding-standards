@@ -117,3 +117,13 @@ void test(void) {
     strtok(ca6_good, ca6_bad); // NON_COMPLIANT - 2nd arg not null-terminated
   }
 }
+
+void test_internal_string_function_names(void) {
+  extern char *__builtin___strcpy_chk(char *, const char *, size_t);
+  extern char *strtok_r(char *, const char *, char **);
+  char small[5] = "test";
+  char *saveptr;
+
+  __builtin___strcpy_chk(small, "test1", sizeof(small)); // NON_COMPLIANT
+  strtok_r(small, NULL, &saveptr);                       // NON_COMPLIANT
+}
