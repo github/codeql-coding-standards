@@ -7,7 +7,7 @@ void f1(int p1) {
   if (p1 > 0) { // COMPLIANT
   }
 
-  if (p1 < 10 && p1 > 20) { // NON_COMPLIANT[FALSE_NEGATIVE]
+  if (p1 < 10 && p1 > 20) { // NON_COMPLIANT
   }
 }
 
@@ -40,8 +40,44 @@ void f5(bool b1) {
 }
 
 void f6(int p1) {
-  while (p1 < 10 && p1 > 12) { // NON_COMPLIANT[FALSE_NEGATIVE]
+  while (p1 < 10 && p1 > 12) { // NON_COMPLIANT
   }
   while (1 == 0 && p1 > 12) { // NON_COMPLIANT
+  }
+}
+
+void infinite_loops_compliant() {
+  while (1) { // COMPLIANT
+  }
+
+  while (true) { // COMPLIANT
+  }
+
+  for (;;) { // COMPLIANT
+  }
+
+  do {
+  } while (true); // COMPLIANT
+
+  do {
+  } while (false); // COMPLIANT
+}
+
+void infinite_loops_noncompliant() {
+  int v = 0;
+  do {
+  } while (v < 20 && v > 30); // NON_COMPLIANT
+}
+
+void mutually_exclusive_ranges(int p1) {
+  while (p1 <= 10 && p1 > 12) { // NON_COMPLIANT
+  }
+  while (p1 < 10 && p1 >= 12) { // NON_COMPLIANT
+  }
+  while (p1 < 10 && p1 >= 12) { // NON_COMPLIANT
+  }
+  while (p1 <= 10 && p1 >= 12) { // NON_COMPLIANT
+  }
+  while (p1 < 10 && p1 > 10) { // NON_COMPLIANT
   }
 }

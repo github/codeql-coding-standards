@@ -1,0 +1,2 @@
+- `RULE-14-3` - `ControllingExprInvariant.ql`:
+  - Added coverage of two extra categories of scenario. Both involve when a controlling expression is a logical AND expression, and also 1) one condition is always false or 2) there are constants involved in the conditions such that the ranges tested are mutually exclusive.

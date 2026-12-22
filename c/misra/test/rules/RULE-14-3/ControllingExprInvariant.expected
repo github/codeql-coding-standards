@@ -1,8 +1,16 @@
 | test.c:4:7:4:11 | ... > ... | Controlling expression in if statement has an invariant value. |
+| test.c:10:7:10:24 | ... && ... | Controlling expression in if statement has an invariant value. |
 | test.c:15:10:15:16 | ... > ... | Controlling expression in loop statement has an invariant value. |
 | test.c:16:9:16:13 | ... > ... | Controlling expression in if statement has an invariant value. |
 | test.c:20:20:20:24 | ... < ... | Controlling expression in loop statement has an invariant value. |
 | test.c:27:10:27:14 | ... < ... | Controlling expression in loop statement has an invariant value. |
 | test.c:37:3:37:6 | 1 | Controlling expression in conditional statement has an invariant value. |
 | test.c:38:3:38:3 | 1 | Controlling expression in conditional statement has an invariant value. |
+| test.c:43:10:43:27 | ... && ... | Controlling expression in loop statement has an invariant value. |
 | test.c:45:10:45:26 | ... && ... | Controlling expression in loop statement has an invariant value. |
+| test.c:69:12:69:27 | ... && ... | Controlling expression in loop statement has an invariant value. |
+| test.c:73:10:73:28 | ... && ... | Controlling expression in loop statement has an invariant value. |
+| test.c:75:10:75:28 | ... && ... | Controlling expression in loop statement has an invariant value. |
+| test.c:77:10:77:28 | ... && ... | Controlling expression in loop statement has an invariant value. |
+| test.c:79:10:79:29 | ... && ... | Controlling expression in loop statement has an invariant value. |
+| test.c:81:10:81:27 | ... && ... | Controlling expression in loop statement has an invariant value. |
