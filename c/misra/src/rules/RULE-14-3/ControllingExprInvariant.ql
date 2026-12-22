@@ -18,6 +18,48 @@ import cpp
 import codingstandards.c.misra
 import codingstandards.c.misra.EssentialTypes
 
+/**
+ * Predicate to check if a control structure has a logical AND expression with two operands that appear mutually exclusive.
+ * This is sufficient to define a case of invariance.
+ * This only captures scenarios using constants as operands to the 2 comparisons.
+ */
+predicate logicalAndWithMutualExclusiveCondition(LogicalAndExpr e) {
+  exists(
+    RelationalOperation first, RelationalOperation second, Literal firstConstant,
+    Literal secondConstant, Variable v
+  |
+    e.getAnOperand() = first and
+    e.getAnOperand() = second and
+    first.getAnOperand() = firstConstant and
+    second.getAnOperand() = secondConstant and
+    //this only applies when they refer to the same variable
+    first.getAnOperand() = v.getAnAccess() and
+    second.getAnOperand() = v.getAnAccess() and
+    (
+      //first is strictly less than second constant
+      firstConstant.getValue() < secondConstant.getValue() and
+      (first instanceof LTExpr or first instanceof LEExpr) and
+      (second instanceof GTExpr or second instanceof GEExpr)
+      or
+      //first and second constant are same but ranges are exclusive
+      firstConstant.getValue() = secondConstant.getValue() and
+      first instanceof LTExpr and
+      second instanceof GTExpr
+    )
+  )
+}
+
+/**
+ * Predicate to check if a control structure has a logical AND expression with an operand that is always false.
+ * This is sufficient to define a case of invariance.
+ */
+predicate logicalAndWithObservedFalseCond(LogicalAndExpr e) {
+  exists(ComparisonOperation observedFalse |
+    e.getAnOperand() = observedFalse and
+    conditionAlwaysFalse(observedFalse)
+  )
+}
+
 from Expr expr, string message
 where
   not isExcluded(expr, Statements5Package::controllingExprInvariantQuery()) and
@@ -27,6 +69,10 @@ where
         ifStmt.getControllingExpr() = expr and
         (
           conditionAlwaysFalse(expr)
+          or
+          logicalAndWithObservedFalseCond(expr)
+          or
+          logicalAndWithMutualExclusiveCondition(expr)
           or
           conditionAlwaysTrue(expr)
         )
@@ -43,6 +89,10 @@ where
           expr.getValue() = "0"
         )
         or
+        logicalAndWithObservedFalseCond(expr)
+        or
+        logicalAndWithMutualExclusiveCondition(expr)
+        or
         conditionAlwaysTrue(expr) and
         // Exception allows for infinite loops, but we only permit that for literals like `true`
         not expr instanceof Literal
@@ -54,6 +104,8 @@ where
       switch.getControllingExpr() = expr and
       (
         conditionAlwaysFalse(expr) or
+        logicalAndWithObservedFalseCond(expr) or
+        logicalAndWithMutualExclusiveCondition(expr) or
         conditionAlwaysTrue(expr)
       )
     ) and
@@ -63,6 +115,8 @@ where
       conditional.getCondition() = expr and
       (
         conditionAlwaysFalse(expr) or
+        logicalAndWithObservedFalseCond(expr) or
+        logicalAndWithMutualExclusiveCondition(expr) or
         conditionAlwaysTrue(expr)
       )
     ) and

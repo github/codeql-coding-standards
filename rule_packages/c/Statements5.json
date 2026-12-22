@@ -21,7 +21,7 @@
         }
       ],
       "implementation_scope": {
-        "description": "Not all invariant logical expressions which contain dynamic values are detected to be invariant, for instance, `x < 3 && x > 5` where x does not have a statically known value."
+        "description": "Not all invariant logical expressions which contain dynamic values are detected to be invariant, for instance, `x < y && x > 5` where x does not have a statically known value. Some invariant expressions are detected, specifically cases where 1) the controlling expression is only a logical AND where one condition is always false, and 2) where a logical AND exists such that comparisons on either side use constants which lead to mutually exclusive sets."
       },
       "title": "Controlling expressions shall not be invariant"
     },
